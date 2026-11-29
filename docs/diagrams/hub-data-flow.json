@@ -8,7 +8,7 @@
     "output": "hub-data-flow.html",
     "repository": {
       "url": "https://github.com/ai-automation-tools/edge-spectrum.git",
-      "revision": "cd9ea62f163ad3d2a4cee210919a4089d09cbe41"
+      "revision": "48021c3183deb5fba413bc14bdfea39d6847bbf6"
     }
   },
   "stages": [
@@ -33,14 +33,14 @@
       "id": "edges",
       "type": "database",
       "label": "edges.ts",
-      "sublabel": "239 edge records",
+      "sublabel": "241 edge records",
       "stage": 0,
       "row": 0,
       "sources": [
         {
           "path": "site/src/data/edges.ts",
-          "line": 122,
-          "end_line": 125
+          "line": 130,
+          "end_line": 133
         }
       ]
     },
@@ -69,8 +69,8 @@
       "sources": [
         {
           "path": "site/scripts/generate-edge-artifacts.ts",
-          "line": 263,
-          "end_line": 305
+          "line": 265,
+          "end_line": 307
         }
       ]
     },
@@ -114,8 +114,8 @@
         },
         {
           "path": "site/public/spectrum/index.html",
-          "line": 1231,
-          "end_line": 1255
+          "line": 1233,
+          "end_line": 1335
         }
       ]
     },

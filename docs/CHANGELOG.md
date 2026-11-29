@@ -2,6 +2,10 @@
 
 ---
 
+## November 28, 2026 — Hub data-flow diagram re-pinned
+
+- **Docs** `docs/diagrams/hub-data-flow.json` re-read against `edges.ts`, `generate-edge-artifacts.ts`, the Spectrum page and `BacktesterApp.tsx`: the record count is now 241 and three cited line ranges moved. Rebuilt and re-pinned, homepage copies included.
+
 ## November 27, 2026 — Open questions linked from the docs hub
 
 - **Docs** `docs/README.md` now lists `OPEN-QUESTIONS.md` in its directory table; no doc linked to it before.
