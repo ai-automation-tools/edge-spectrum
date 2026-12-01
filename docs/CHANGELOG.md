@@ -2,6 +2,16 @@
 
 ---
 
+## November 30, 2026 — Late finals checked against the real archive
+
+Audit BUG-32, the half that needed real capture files.
+
+- **No gap found.** All 18 days of the owner's line archive (2026-11-13 to 2026-11-30) were read: each
+  of the 299 finished games (NFL 43, NBA 129, NHL 126, MLB 1) has exactly one final record. NBA and NHL
+  finals were all captured within 6 hours of the start, before ESPN's board moved on; 23 NFL finals
+  landed in a later day's file and were still logged once.
+- **No code change.** The collector does not fetch the previous day's board; nothing called for it.
+
 ## November 27, 2026 — Open questions linked from the docs hub
 
 - **Docs** `docs/README.md` now lists `OPEN-QUESTIONS.md` in its directory table; no doc linked to it before.
