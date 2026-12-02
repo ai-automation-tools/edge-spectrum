@@ -2,6 +2,10 @@
 
 ---
 
+## December 2, 2026 — Three new activities
+
+- **Data** Added **Horse Racing Trifecta (Japan, JRA)** (−27.5%, Horse Racing & Pari-Mutuel), **Poker Main Event Entry Fee (WSOP)** (−7.0%, Poker & Skill-Based) and **Pai Gow Poker Jokolor** (−3.90%, Casino Gambling). Sources: JRA's `jra.jp/kouza/baken/index.html` (72.5% payout rate on the trifecta, in force since 2014-06-07), PokerNews' 2026 WSOP Main Event page (9,208 entries at $10,000 against an $85,634,400 prize pool) and Wizard of Odds' `/games/pai-gow-poker/appendix/3/`, all read 2026-12-02. Record count and cited count in the baseline move to 247 and 226.
+
 ## November 30, 2026 — Late finals checked against the real archive
 
 Audit BUG-32, the half that needed real capture files.
