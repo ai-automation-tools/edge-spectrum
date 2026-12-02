@@ -2,6 +2,28 @@
 
 ---
 
+## November 30, 2026 — Late finals checked against the real archive
+
+Audit BUG-32, the half that needed real capture files.
+
+- **No gap found.** All 18 days of the owner's line archive (2026-11-13 to 2026-11-30) were read: each
+  of the 299 finished games (NFL 43, NBA 129, NHL 126, MLB 1) has exactly one final record. NBA and NHL
+  finals were all captured within 6 hours of the start, before ESPN's board moved on; 23 NFL finals
+  landed in a later day's file and were still logged once.
+- **No code change.** The collector does not fetch the previous day's board; nothing called for it.
+
+## November 27, 2026 — Open questions linked from the docs hub
+
+- **Docs** `docs/README.md` now lists `OPEN-QUESTIONS.md` in its directory table; no doc linked to it before.
+
+## November 27, 2026 — AGENTS.md is the only agent doc
+
+- `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly, and its Claude-only notes are the closing *Claude Code only* section of `AGENTS.md`.
+
+## November 27, 2026 — Project skills live here
+
+- **Skills** The four project skills (`edge-spectrum-hub-tool`, `-dataset`, `-endpoint`, `-registry`) move from `agent-skills/skills/projects/edge-spectrum/` into `skills/`, unchanged. This repo is now their source; `agent-skills` stops keeping project skills (org skills landscape audit, decision D1). `CLAUDE.md` links them into the gitignored `.claude/skills/` with junctions instead of installing copies.
+
 ## November 25, 2026 — Three new activities
 
 - **Data** Added **Blackjack 21+3** (−3.24%), **Blackjack Perfect Pairs** (−4.10%) and **Baccarat Dragon Bonus (Player)** (−2.65%), all Casino Gambling. Sources: Wizard of Odds' `/games/blackjack/side-bets/21plus3/`, `/games/blackjack/side-bets/perfect-pairs/` and `/games/baccarat/side-bets/`, read 2026-11-25. Record count and cited count in the baseline move to 244 and 223.
