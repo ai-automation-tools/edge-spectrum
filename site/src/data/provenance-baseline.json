@@ -1,5 +1,5 @@
 {
-  "totalRecords": 244,
+  "totalRecords": 247,
   "categories": {
     "Stock Market": {
       "records": 32,
@@ -42,16 +42,16 @@
       "cited": 20
     },
     "Horse Racing & Pari-Mutuel": {
-      "records": 7,
-      "cited": 7
+      "records": 8,
+      "cited": 8
     },
     "Casino Gambling": {
-      "records": 48,
-      "cited": 48
+      "records": 49,
+      "cited": 49
     },
     "Poker & Skill-Based": {
-      "records": 9,
-      "cited": 5
+      "records": 10,
+      "cited": 6
     },
     "Prediction Markets": {
       "records": 11,
