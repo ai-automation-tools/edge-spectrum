@@ -16,6 +16,7 @@
     "check:stats": "tsx scripts/check-stats.ts",
     "check:strategy-url": "tsx scripts/check-strategy-url.ts",
     "check:calc-url": "tsx scripts/check-calc-url.ts",
+    "check:embed": "tsx scripts/check-embed.ts",
     "check:edges": "tsx scripts/check-edges.ts",
     "check:lines": "tsx scripts/check-lines.ts",
     "check:live-grading": "tsx scripts/check-live-grading.ts",
@@ -27,7 +28,7 @@
     "check:fork": "tsx scripts/check-fork-build.ts",
     "check:deployment": "tsx scripts/check-deployment.ts",
     "check:spectrum-browser": "tsx scripts/check-spectrum-browser.ts",
-    "verify": "npm run lint && npm run gen:edges -- --check && npm run check:market && npm run check:engine && npm run check:edges && npm run check:spectrum && npm run check:odds && npm run check:stats && npm run check:strategy-url && npm run check:calc-url && npm run check:lines && npm run check:live-grading && npm run build:registry -- --check && npm run check:deployment && npm run build && npm run check:bundle && npm run check:fork && npm run check:spectrum-browser",
+    "verify": "npm run lint && npm run gen:edges -- --check && npm run check:market && npm run check:engine && npm run check:edges && npm run check:spectrum && npm run check:odds && npm run check:stats && npm run check:strategy-url && npm run check:calc-url && npm run check:embed && npm run check:lines && npm run check:live-grading && npm run build:registry -- --check && npm run check:deployment && npm run build && npm run check:bundle && npm run check:fork && npm run check:spectrum-browser",
     "sample:spreads": "tsx scripts/sample-spreads.ts",
     "grade:lines": "tsx scripts/grade-lines.ts"
   },

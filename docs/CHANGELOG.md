@@ -2,6 +2,10 @@
 
 ---
 
+## December 3, 2026 — Works inside the Suite app switcher
+
+- **Site** Opened as `?embed=1` inside a frame on the same host (the Suite switcher frames its apps at `localhost` or the tailnet name, on their own ports), Edge Spectrum follows the suite embed contract v2: it hides the source bar and the Light | Dark switch, says `ready`, reports each route, takes the shell's theme, and hands the shell its shortcuts (Alt+S, Alt+0…9). A parent on any other host is never posted to or listened to. `src/embed.ts`; `npm run check:embed` (in `verify`) covers who counts as the shell and which keys go to it.
+
 ## December 2, 2026 — Three new activities
 
 - **Data** Added **Horse Racing Trifecta (Japan, JRA)** (−27.5%, Horse Racing & Pari-Mutuel), **Poker Main Event Entry Fee (WSOP)** (−7.0%, Poker & Skill-Based) and **Pai Gow Poker Jokolor** (−3.90%, Casino Gambling). Sources: JRA's `jra.jp/kouza/baken/index.html` (72.5% payout rate on the trifecta, in force since 2014-06-07), PokerNews' 2026 WSOP Main Event page (9,208 entries at $10,000 against an $85,634,400 prize pool) and Wizard of Odds' `/games/pai-gow-poker/appendix/3/`, all read 2026-12-02. Record count and cited count in the baseline move to 247 and 226.

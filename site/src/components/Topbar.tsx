@@ -5,6 +5,7 @@ import { TOOLS } from '../tools';
 import { REPOSITORY_URL } from '../projectLinks';
 import { GithubMark, Mark } from './ui';
 import ThemeToggle from './ThemeToggle';
+import { EMBED } from '../embed';
 
 /**
  * The persistent hub bar. One link per tool from the registry plus Setup, a sliding
@@ -84,7 +85,8 @@ export default function Topbar({ onPalette }: { onPalette: () => void }) {
             <GithubMark className="h-[15px] w-[15px]" />
             <span className="hidden md:inline">GitHub</span>
           </a>
-          <ThemeToggle />
+          {/* The Suite switcher sends its theme instead. */}
+          {!EMBED && <ThemeToggle />}
           <button
             ref={menuBtn}
             type="button"

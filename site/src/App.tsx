@@ -6,6 +6,7 @@ import CommandPalette from './components/CommandPalette';
 import SiteFooter from './components/SiteFooter';
 import { DeploymentProvider, SourceBar } from './deployment';
 import { TOOLS } from './tools';
+import { EMBED, useSuiteEmbed } from './embed';
 
 // Each tool is its own chunk: the hub page should not download the chart and
 // markdown libraries only the backtester uses.
@@ -110,6 +111,7 @@ function Shell() {
   const openPal = useCallback(() => setPal(true), []);
   const closePal = useCallback(() => setPal(false), []);
   const { pathname } = useLocation();
+  useSuiteEmbed();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPal((p) => !p); }
@@ -134,7 +136,8 @@ function Shell() {
         Skip to content
       </a>
       {/* The org source bar sits above every other piece of chrome, in flow, and scrolls away under the sticky topbar. */}
-      <SourceBar />
+      {/* Inside the Suite switcher (`?embed=1`) the shell's own chrome replaces it. */}
+      {!EMBED && <SourceBar />}
       <Topbar onPalette={openPal} />
       {/* The skip link's no-JS target; the routes render their own `main` inside it. */}
       <div id="main">
