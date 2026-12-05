@@ -2,6 +2,10 @@
 
 ---
 
+## December 4, 2026 — `ws` bumped past the pong advisory
+
+- **Dependencies** *(After public release, Site upkeep)* Dependabot's #160 moved `ws` from 8.21.0 to 8.23.1 in `site/package-lock.json`, past the 8.23.0 fix for GHSA-37g9-w4hg-h9qr (memory exhaustion by unbounded automatic pong responses). The roadmap item is ticked.
+
 ## December 3, 2026 — Works inside the Suite app switcher
 
 - **Site** Opened as `?embed=1` inside a frame on the same host (the Suite switcher frames its apps at `localhost` or the tailnet name, on their own ports), Edge Spectrum follows the suite embed contract v2: it hides the source bar and the Light | Dark switch, says `ready`, reports each route, takes the shell's theme, and hands the shell its shortcuts (Alt+S, Alt+0…9). A parent on any other host is never posted to or listened to. `src/embed.ts`; `npm run check:embed` (in `verify`) covers who counts as the shell and which keys go to it.
