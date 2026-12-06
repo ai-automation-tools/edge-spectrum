@@ -2,6 +2,10 @@
 
 ---
 
+## December 5, 2026 — Code diagram refreshed
+
+- **Docs** Re-read the five cited files that changed since the pin (dges.ts, generate-edge-artifacts.ts, App.tsx, BacktesterApp.tsx, the Spectrum page) and rebuilt the hub data-flow diagram: 247 edge records, line ranges moved, no flow changed.
+
 ## December 3, 2026 — Works inside the Suite app switcher
 
 - **Site** Opened as `?embed=1` inside a frame on the same host (the Suite switcher frames its apps at `localhost` or the tailnet name, on their own ports), Edge Spectrum follows the suite embed contract v2: it hides the source bar and the Light | Dark switch, says `ready`, reports each route, takes the shell's theme, and hands the shell its shortcuts (Alt+S, Alt+0…9). A parent on any other host is never posted to or listened to. `src/embed.ts`; `npm run check:embed` (in `verify`) covers who counts as the shell and which keys go to it.
