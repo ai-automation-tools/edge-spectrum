@@ -2,6 +2,10 @@
 
 ---
 
+## December 7, 2026 — Standard CSS mask on the card spotlight ring
+
+- **Site** *(After public release, Modern web platform)* The hover ring on every card (`.spot::before` in `site/src/index.css`) now declares the standard `mask` shorthand, with `exclude` compositing, after the `-webkit-mask` pair it keeps for older Safari. Before, only the prefixed mask and a lone `mask-composite` were set. In Chromium a hovered card renders pixel-identical before and after, in both themes, and `modern-web-guidance legacy-scan --guide complex-shapes` reports 0.
+
 ## December 4, 2026 — `ws` bumped past the pong advisory
 
 - **Dependencies** *(After public release, Site upkeep)* Dependabot's #160 moved `ws` from 8.21.0 to 8.23.1 in `site/package-lock.json`, past the 8.23.0 fix for GHSA-37g9-w4hg-h9qr (memory exhaustion by unbounded automatic pong responses). The roadmap item is ticked.
