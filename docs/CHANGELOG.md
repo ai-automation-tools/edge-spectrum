@@ -4,7 +4,8 @@
 
 ## December 5, 2026 — Code diagram refreshed
 
-- **Docs** Re-read the five cited files that changed since the pin (dges.ts, generate-edge-artifacts.ts, App.tsx, BacktesterApp.tsx, the Spectrum page) and rebuilt the hub data-flow diagram: 247 edge records, line ranges moved, no flow changed.
+- **Docs** Re-read the five cited files that changed since the pin (edges.ts, generate-edge-artifacts.ts, App.tsx, BacktesterApp.tsx, the Spectrum page) and rebuilt the hub data-flow diagram: 247 edge records, line ranges moved, no flow changed.
+
 ## December 4, 2026 — `ws` bumped past the pong advisory
 
 - **Dependencies** *(After public release, Site upkeep)* Dependabot's #160 moved `ws` from 8.21.0 to 8.23.1 in `site/package-lock.json`, past the 8.23.0 fix for GHSA-37g9-w4hg-h9qr (memory exhaustion by unbounded automatic pong responses). The roadmap item is ticked.
