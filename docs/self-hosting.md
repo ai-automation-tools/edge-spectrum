@@ -31,6 +31,7 @@ Hosting and AI usage are billed by your chosen providers.
 | `ADVISOR_SECRET` | Not needed | Required. Long random value for signing sessions; without it the advisor answers 503 |
 | `ADVISOR_DAILY_LIMIT` | Not needed | Optional. Advisor calls allowed per day across all visitors, default 200 |
 | `TRUST_PROXY` | Not needed | Optional, `1` only when you run the Node server behind your own reverse proxy |
+| `HOST` | Not needed | Optional. The Node server's listen address, default `127.0.0.1`; set `0.0.0.0` only when a proxy on another host or container must reach it |
 
 Generate a signing secret locally:
 
