@@ -2,6 +2,10 @@
 
 ---
 
+## December 9, 2026 — Local server listens on loopback
+
+- **Server** The Node server (`site/server.ts`) now listens on `127.0.0.1` instead of every interface, so a dev or self-hosted instance is no longer open to the LAN. `tailscale serve` and a same-host reverse proxy still reach it; a new `HOST` variable (`site/.env.example`, `docs/self-hosting.md`) opens it again with `HOST=0.0.0.0`. Vercel is unaffected.
+
 ## December 8, 2026 — User docs move onto the site
 
 - **Docs** *(Docs site)* The methodology and the API reference now live at `edge-spectrum.ai-automation-tools.dev/docs/` (`site/public/docs/`), with an Introduction page: grouped sidebar, outline, search, copy buttons, Light | Dark on the hub's theme key, self-hosted fonts. The methodology's formulas are native MathML, pre-rendered once, so the page loads no math library. The two Markdown copies are deleted; the self-hosting guide (setup) and the project docs stay in `docs/`, linked from the sidebar.
