@@ -28,7 +28,7 @@ verifies; `🔒 Needs owner` marks one only the owner can do. Each item carries 
 
 > **Companion docs:**
 > - [README.md](README.md) — Documentation hub and navigation directory.
-> - [methodology.md](methodology.md) — Mathematical foundations of the DU/CED framework, metric semantics, and ruin formulas.
+> - [Methodology](https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html) (docs site) — Mathematical foundations of the DU/CED framework, metric semantics, and ruin formulas.
 > - [data-architecture.md](data-architecture.md) — Canonical dataset schema, provenance tracking, CI verification, and collection strategy.
 > - [decisions.md](decisions.md) — The standing decisions in one table.
 > - [ideas/hub_improvement_plan.md](ideas/hub_improvement_plan.md) — Archived review, and the ideas never scheduled.
@@ -82,7 +82,7 @@ Phase 7: Public Launch ⚪
 
 ### 📖 Docs site (Mike, 2026-12-08: take this before everything below)
 
-- [ ] **Docs site.** Move the user docs onto `https://edge-spectrum.ai-automation-tools.dev/docs/` (`site/public/docs/`), per the org docs-site playbook (`org-docs/Docs/Playbooks/docs-site.md`) and the `docs-site` skill's "Move a repo's docs onto its site": convert the user guides, give the homepage a Docs link and card, delete the repo's copies and point every link at the pages, and add the *Docs site* section with its page map to `AGENTS.md`. Vite copies `public/` to the site root; check `vercel.json` rewrites leave `/docs/` alone. Done when `https://edge-spectrum.ai-automation-tools.dev/docs/` answers 200 and lists every guide, `grep` finds no link to a deleted guide in either repo, and the PR body has its `Docs site:` line.
+- [x] **Docs site.** Move the user docs onto `https://edge-spectrum.ai-automation-tools.dev/docs/` (`site/public/docs/`), per the org docs-site playbook (`org-docs/Docs/Playbooks/docs-site.md`) and the `docs-site` skill's "Move a repo's docs onto its site": convert the user guides, give the homepage a Docs link and card, delete the repo's copies and point every link at the pages, and add the *Docs site* section with its page map to `AGENTS.md`. Vite copies `public/` to the site root; check `vercel.json` rewrites leave `/docs/` alone. Done when `https://edge-spectrum.ai-automation-tools.dev/docs/` answers 200 and lists every guide, `grep` finds no link to a deleted guide in either repo, and the PR body has its `Docs site:` line. — done 2026-12-08, live check after merge: `docs/methodology.md` and `docs/api.md` are now `site/public/docs/methodology.html` and `api.html`, with an Introduction page, in the docs-site layout; methodology's 74 TeX formulas were pre-rendered to MathML, so the page ships no math library. `self-hosting.md` (setup) and `data-architecture.md` (architecture) stay in the repo as links out. The hub's top bar, ⌘K palette, Read on card, sitemap and 404 page link the docs; every repo link to the two guides points at the pages. The pages copy `index.html`'s pre-paint script byte for byte, so the enforced CSP's one hash covers them with no `vercel.json` change (`check:bundle` now checks them too), and a fork's build drops or retargets their org lines (`check:fork` passes). `check-live.mjs` now asks for the three pages.
 
 ### Sequenced action items (in order of execution)
 
@@ -346,7 +346,7 @@ the audit's smaller polish, which has no line below. The P3 tier followed the sa
 
 <p align="center">
   <a href="README.md">← Docs home</a> ·
-  <a href="methodology.md">Methodology</a> ·
+  <a href="https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html">Methodology</a> ·
   <a href="data-architecture.md">Data Architecture</a> ·
   <a href="CHANGELOG.md">Changelog →</a>
 </p>

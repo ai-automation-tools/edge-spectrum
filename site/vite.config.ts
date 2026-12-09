@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { ORIGINAL_ORG_URL, ORIGINAL_REPO, ORIGINAL_SITE_URL } from './src/projectLinks.ts';
@@ -57,7 +57,8 @@ function siteUrls(): Plugin {
     configResolved: (c) => { outDir = c.build.outDir; },
     transformIndexHtml: (html) => stamp(retarget(html)),
     closeBundle() {
-      for (const f of ['spectrum/index.html', 'robots.txt', 'sitemap.xml']) {
+      const docs = existsSync(join(outDir, 'docs')) ? readdirSync(join(outDir, 'docs')).filter((f) => f.endsWith('.html')).map((f) => `docs/${f}`) : [];
+      for (const f of ['spectrum/index.html', 'robots.txt', 'sitemap.xml', ...docs]) {
         const p = join(outDir, f);
         if (existsSync(p)) writeFileSync(p, retarget(readFileSync(p, 'utf8')));
       }

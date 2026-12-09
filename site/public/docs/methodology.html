@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Methodology · Edge Spectrum docs</title>
+  <meta name="description" content="Analytical foundations of the DU/CED framework, metric semantics, and risk-of-ruin mechanics." />
+  <link rel="canonical" href="https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Edge Spectrum" />
+  <meta property="og:title" content="Methodology · Edge Spectrum docs" />
+  <meta property="og:description" content="Analytical foundations of the DU/CED framework, metric semantics, and risk-of-ruin mechanics." />
+  <meta property="og:url" content="https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <!-- Byte-identical to the pre-paint script in site/index.html: the CSP in vercel.json allows it by that one hash, and check:bundle fails if they part. -->
+  <script>
+      // Apply the stored theme before first paint so a light-mode visitor never sees a dark
+      // flash. The fallback (dark) must match DEFAULT_THEME in src/theme.ts and the copy of
+      // this script in public/spectrum/index.html; all three share the edge-spectrum.theme key.
+      (function () {
+        var t = 'dark';
+        try { if (localStorage.getItem('edge-spectrum.theme') === 'light') t = 'light'; } catch (e) {}
+        document.documentElement.classList.add(t);
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f6f7');
+      })();
+    </script>
+  <link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; Apache-2.0 &middot; tools for pricing a bet or an asset honestly</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/edge-spectrum" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Edge Spectrum homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Edge Spectrum
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Hub</a><a href="./" aria-current="true">Docs</a><a href="../spectrum/index.html">Spectrum</a><a href="../backtester">Backtester</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Hub</a><a href="../spectrum/index.html">Spectrum</a><a href="../backtester">Backtester</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Using Edge Spectrum</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="methodology.html" data-page aria-current="page">Methodology</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Reference</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="api.html" data-page>API reference</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Project</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/self-hosting.md" class="ext">Self-hosting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/data-architecture.md" class="ext">Data architecture<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/CHANGELOG.md" class="ext">Change log<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/decisions.md" class="ext">Decisions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Using Edge Spectrum</p>
+    <h1>Methodology</h1>
+    <p class="lede">Analytical foundations of the DU/CED framework, metric semantics, and risk-of-ruin mechanics.</p>
+    <div class="prose">
+<h2 id="1-the-duced-framework" tabindex="-1">1. The DU/CED Framework</h2>
+<p>The <strong>Decision Units / Capital Exposure per Decision (DU/CED)</strong> framework standardizes disparate financial and wagering activities into a common analytical structure by isolating three core components:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><mtext>Expected Value Drag / Gain</mtext><mrow><mspace width="0.2778em"></mspace><mo>=</mo><mspace width="0.2778em"></mspace></mrow><mtext>Frequency (DU)</mtext><mrow><mspace width="0.222em"></mspace><mo>×</mo><mspace width="0.222em"></mspace></mrow><mtext>Exposure (CED)</mtext><mrow><mspace width="0.222em"></mspace><mo>×</mo><mspace width="0.222em"></mspace></mrow><mtext>Edge</mtext></mrow></math>
+<h3 id="parameters" tabindex="-1">Parameters</h3>
+<ol>
+<li><strong>Decision Units (<math><mtext>DU</mtext></math>):</strong> The number of discrete decisions or wagers executed per unit of time (typically decisions/day).<ul>
+<li><em>Example:</em> A slot player spins 500 times per session (<math><mrow><mtext>DU</mtext><mo>=</mo><mn>500</mn></mrow></math>); an NFL bettor places 2 bets per game day (<math><mrow><mtext>DU</mtext><mo>=</mo><mn>2</mn></mrow></math>); a buy-and-hold index investor executes 1 allocation decision per month (<math><mrow><mtext>DU</mtext><mo>≈</mo><mn>0.033</mn></mrow></math>).</li>
+</ul>
+</li>
+<li><strong>Capital Exposure per Decision (<math><mtext>CED</mtext></math>):</strong> The percentage of total starting bankroll or allocated capital risked on each individual decision.<ul>
+<li><em>Example:</em> A sports bettor wagering $20 on a $1,000 bankroll has <math><mrow><mtext>CED</mtext><mo>=</mo><mn>2.0</mn><mi>%</mi></mrow></math>; a slot bettor wagering $2.50 per spin on a $500 bankroll has <math><mrow><mtext>CED</mtext><mo>=</mo><mn>0.5</mn><mi>%</mi></mrow></math>; a full index investment has <math><mrow><mtext>CED</mtext><mo>=</mo><mn>100</mn><mi>%</mi></mrow></math>.</li>
+</ul>
+</li>
+<li><strong>Edge (<math><mi>E</mi></math>):</strong> The expected value percentage per unit wagered or invested.<ul>
+<li>Positive for positive-sum investing (e.g. S&amp;P 500 historical compound growth <math><mrow><mo>≈</mo><mo form="prefix" stretchy="false">+</mo><mn>10.0</mn><mi>%</mi></mrow></math>).</li>
+<li>Negative for negative-sum gambling and casino games (e.g. Single-zero roulette <math><mrow><mi>E</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2.70</mn><mi>%</mi></mrow></math>, Sports point spread at <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>110</mn></mrow></math> has <math><mrow><mi>E</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>4.55</mn><mi>%</mi></mrow></math>).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="2-metric-semantics-dual-metric-reality" tabindex="-1">2. Metric Semantics &amp; Dual-Metric Reality</h2>
+<p>A foundational insight from our codebase audit is that <strong>investing returns</strong> and <strong>wagering turnover costs</strong> represent mathematically distinct quantities that cannot be plotted on a single unconstrained axis:</p>
+<h3 id="metric-a-return-on-capital" tabindex="-1">Metric A: Return on Capital</h3>
+<p>What happens to the single bankroll actually committed. For buy-and-hold assets this is compound growth on a fixed initial stake; for wagering it is the same flat-stake accrual as Metric B, <strong>stopped at the point the bankroll is gone</strong>:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>R</mi><mtext>cap</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mo separator="true">,</mo><mspace width="0.2778em"></mspace><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>r</mi><mtext>ann</mtext></msub><mn>100</mn></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>t</mi></msup><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>×</mo><mn>100</mn></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mtext>held asset</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><msub><mi>C</mi><mtext>turn</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mtext>wagering activity</mtext></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true"></mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math>
+<ul>
+<li><strong>Lower Bound:</strong> Strictly bounded below by <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mi>%</mi></mrow></math>. A complete wipeout of capital (e.g. penny stocks, or a bankroll drained by house edge) reaches <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mi>%</mi></mrow></math> and ceases further decay because zero capital remains.</li>
+<li><strong>This is the primary comparison axis</strong>, and the only one on which a held asset and a wagering activity are the same kind of quantity.</li>
+</ul>
+<h3 id="metric-b-cumulative-expected-turnover-cost" tabindex="-1">Metric B: Cumulative Expected Turnover Cost</h3>
+<p>For repeated wagering, linear multiplication calculates total expected loss as a percentage of initial bankroll assuming continuous restaking:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>C</mi><mtext>turn</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mtext>DU</mtext><mrow><mspace width="0.222em"></mspace><mo>×</mo><mspace width="0.222em"></mspace></mrow><mtext>Days</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mtext>CED</mtext><mn>100</mn></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>×</mo><mi>E</mi></mrow></math>
+<ul>
+<li><strong>Unbounded Nature:</strong> Without an explicit bankroll floor, high-frequency negative-edge activities reach theoretical losses of <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1,000</mn><mi>%</mi></mrow></math> to <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>136,875</mn><mi>%</mi></mrow></math> over multi-year horizons. (The worst case in the dataset is <em>Slots Tight 85%</em> at ten years.)</li>
+<li><strong>The Physical Interpretation:</strong> These values do not represent a rate of return; they measure <strong>cumulative turnover friction</strong>. A loss beyond <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mi>%</mi></mrow></math> implies that the player replenished their bankroll multiple times after going broke.</li>
+<li><strong>Defined only where there is turnover.</strong> A held asset has none, so it carries no value for this metric rather than a fabricated one.</li>
+</ul>
+<h3 id="metric-c-ruin-point" tabindex="-1">Metric C: Ruin Point</h3>
+<p>The decision count at which an initial bankroll <math><msub><mi>B</mi><mn>0</mn></msub></math> reaches <math><mn>0</mn></math> under negative drift:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>N</mi><mtext>ruin</mtext></msub><mo>≈</mo><mfrac><msub><mi>B</mi><mn>0</mn></msub><mrow><mtext>Bet Size</mtext><mo>×</mo><mi>|</mi><mi>E</mi><mi>|</mi></mrow></mfrac><mspace width="0.2778em"></mspace><mo>=</mo><mspace width="0.2778em"></mspace><mfrac><mn>100</mn><mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mtext>CED</mtext><mn>100</mn></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>×</mo><mi>|</mi><mi>E</mi><mi>|</mi></mrow></mfrac></mrow></math>
+<p>The right-hand form is what the visualizer evaluates, expressing bankroll and stake as percentages so no notional dollar amount has to be assumed. A losing <strong>held</strong> asset never literally reaches zero under geometric decay, so its analogue is the time to lose 90%: <math><mrow><msub><mi>t</mi><mn>90</mn></msub><mo>=</mo><mrow><mi>ln</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>r</mi><mtext>ann</mtext></msub><mi>/</mi><mn>100</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p>
+<p><strong>These three are consistent by construction.</strong> <math><msub><mi>C</mi><mtext>turn</mtext></msub></math> passes <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mi>%</mi></mrow></math> at exactly <math><msub><mi>N</mi><mtext>ruin</mtext></msub></math> decisions, which is exactly where <math><msub><mi>R</mi><mtext>cap</mtext></msub></math> reaches its floor — so the floored bar and the ruin marker are the same statement made twice. <code>npm run check:spectrum</code> asserts that agreement across every record and 7 horizons.</p>
+<h3 id="metric-d-ruin-risk-and-kelly-multiple-positive-edges-only" tabindex="-1">Metric D: Ruin Risk and Kelly Multiple (positive edges only)</h3>
+<p>A positive edge has no <em>expected</em> ruin, but a flat-staking player can still go broke on variance. Each decision stakes one of <math><mrow><mi>u</mi><mo>=</mo><mn>100</mn><mi>/</mi><mtext>CED</mtext></mrow></math> units and either wins <math><mi>b</mi></math> units (the row&#39;s optional <code>payout</code>, average net win per unit staked; even money, <math><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow></math>, when absent) with probability <math><mrow><mi>p</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>E</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, or loses the unit. Because every loss is exactly one unit, the ruin probability is exact:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>P</mi><mtext>ruin</mtext></msub><mo>=</mo><msup><mi>z</mi><mi class="tml-sml-pad">u</mi></msup><mo separator="true">,</mo><mspace width="2em"></mspace><mi>z</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mtext> solving </mtext><mi>p</mi><mspace width="0.1667em"></mspace><msup><mi>z</mi><mrow class="tml-sml-pad"><mi>b</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mi>z</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>
+<p>which the page finds by bisection. At even money the root is <math><mrow><mi>z</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>E</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>E</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, the classic gambler&#39;s-ruin formula. The stake is also shown as a multiple of Kelly&#39;s growth-optimal fraction <math><mrow><msup><mi>f</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">∗</mo></msup><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mi>b</mi><mo>−</mo><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>b</mi><mo>=</mo><mi>E</mi><mi>/</mi><mi>b</mi></mrow></math>: <math><mrow><mi>k</mi><mo>=</mo><mtext>CED</mtext><mo>⋅</mo><mi>b</mi><mi>/</mi><mi>E</mi></mrow></math>. Above about <math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math> the bankroll is expected to shrink despite the edge. Both are shown in the ruin box for every winning game (shipped V21, 2026-10-12; payoff shape added 2026-11-09 by Action 2.13). <code>check:spectrum</code> asserts <math><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>P</mi><mtext>ruin</mtext></msub><mo>&lt;</mo><mn>1</mn></mrow></math> for every positive-edge row, that the root solves the equation, that <math><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow></math> reproduces the closed form, and that a <math><mrow><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow></math> row carries more risk than the same edge at even money.</p>
+<p>Two rows carry a payout today. <strong>Poker Skilled Tournaments</strong> has <math><mrow><mi>b</mi><mo>=</mo><mn>5.7</mn></mrow></math>, because a tournament pays roughly the top 15% of the field (2023 WSOP Main Event: 1,507 of 10,043 entries), so a cash averages about <math><mrow><mn>6.7</mn><mo>×</mo></mrow></math> the buy-in. That moves its ruin risk from 67.0% to <strong>93.3%</strong> and its stake from <math><mrow><mn>5</mn><mo>×</mo></mrow></math> to <strong><math><mrow><mn>28.5</mn><mo>×</mo></mrow></math></strong> Kelly. <strong>DFS Top 5%</strong> models a GPP (tournament) player (the owner&#39;s answer, 2026-11-16) and has <math><mrow><mi>b</mi><mo>=</mo><mn>3.3</mn></mrow></math>: DraftKings&#39; NFL Millionaire Maker paid 20.4% of 126,000 $27 entries from a $3,000,000 pool, an average cash of <math><mrow><mn>4.3</mn><mo>×</mo></mrow></math> the entry. That moves its ruin risk from 13.5% to <strong>54.9%</strong> and its stake from <math><mrow><mn>1</mn><mo>×</mo></mrow></math> to <strong><math><mrow><mn>3.3</mn><mo>×</mo></mrow></math></strong> Kelly. A single average cash still understates how spread out real prizes are, so for both rows the figure is a floor, not an estimate. Every other row stays at the even-money approximation; the return itself stays a linear flat-stake expectation and assumes unlimited action, which the inspector says in as many words.</p>
+<h3 id="real-terms" tabindex="-1">Real terms</h3>
+<p>An optional overlay deflates <math><msub><mi>R</mi><mtext>cap</mtext></msub></math> by a flat <math><mrow><mn>3</mn><mi>%</mi></mrow></math> a year over the horizon&#39;s calendar time: <math><mrow><msub><mi>R</mi><mtext>real</mtext></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>R</mi><mtext>cap</mtext></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><msup><mn>1.03</mn><mrow><mspace width="0.1667em"></mspace><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math>, floored at <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mi>%</mi></mrow></math>. The floor survives the deflation, so the ruin markers do not move.</p>
+<p>In the platform&#39;s visualizers, <math><msub><mi>R</mi><mtext>cap</mtext></msub></math> is the primary axis and is capped at <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>100</mn><mi>%</mi></mrow></math>, turnover drag <math><msub><mi>C</mi><mtext>turn</mtext></msub></math> is presented on a <strong>separate axis</strong> behind a measure toggle, and the Ruin Point is rendered directly on the primary chart as a floor line and a per-activity marker. Shipped in Spectrum V20 (roadmap Action 2.1, 2026-08-31); before that all three were conflated on one unconstrained axis.</p>
+<hr>
+<h2 id="3-position-sizing-models" tabindex="-1">3. Position Sizing Models</h2>
+<p>The backtester provides multiple position sizing frameworks:</p>
+<h3 id="1-flat-betting" tabindex="-1">1. Flat Betting</h3>
+<p>Every wager risks a fixed unit size <math><mi>u</mi></math> (e.g. $100 or a static 2% of initial bankroll).</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msub><mtext>Stake</mtext><mi>t</mi></msub><mo>=</mo><mi>u</mi></mrow></math>
+<h3 id="2-kelly-criterion-full-fractional" tabindex="-1">2. Kelly Criterion (Full &amp; Fractional)</h3>
+<p>Calculates the mathematically optimal stake fraction <math><msup><mi>f</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">∗</mo></msup></math> to maximize the expected geometric growth rate of bankroll <math><msub><mi>B</mi><mi>t</mi></msub></math>:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>f</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">∗</mo></msup><mo>=</mo><mfrac><mrow><mi>b</mi><mo>⋅</mo><mi>p</mi><mo>−</mo><mi>q</mi></mrow><mi>b</mi></mfrac></mrow></math>
+<p>Where:</p>
+<ul>
+<li><math><mi>b</mi></math> = Decimal odds net payoff (<math><mrow><mi>b</mi><mo>=</mo><mtext>Decimal Odds</mtext><mo>−</mo><mn>1</mn></mrow></math>)</li>
+<li><math><mi>p</mi></math> = Estimated true win probability</li>
+<li><math><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow></math> (true loss probability)</li>
+</ul>
+<p>To mitigate volatility and protect against parameter estimation error, the backtester defaults to <strong>Quarter-Kelly (<math><mrow><mn>0.25</mn><mo>×</mo><msup><mi>f</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">∗</mo></msup></mrow></math>)</strong>:</p>
+<math display="block" class="tml-display" style="display:block math;"><mrow><msub><mtext>Stake</mtext><mi>t</mi></msub><mo>=</mo><msub><mi>B</mi><mi>t</mi></msub><mo>×</mo><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>0</mn><mo separator="true">,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>⋅</mo><msup><mi>f</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">∗</mo></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math>
+<hr>
+<h2 id="4-simulator-score-generation-market-pricing" tabindex="-1">4. Simulator Score Generation &amp; Market Pricing</h2>
+<p>The backtester simulation engine creates synthetic seasons without structural home/away bias:</p>
+<ol>
+<li><strong>Power Ratings:</strong> Teams possess offensive and defensive efficiency ratings.</li>
+<li><strong>Unified Expected Margin &amp; Total:</strong> A single expected point margin <math><msub><mi>μ</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></msub></math> and total points expectation <math><msub><mi>μ</mi><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></msub></math> are computed per game:<ul>
+<li>For football (NFL) and basketball (NBA), scores are drawn from calibrated Gaussian distributions floored at zero.</li>
+<li>For baseball (MLB) and hockey (NHL), scores follow independent Poisson draws:
+<math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mtext> goals</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>λ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow></mfrac></mrow></math></li>
+</ul>
+</li>
+<li><strong>Distribution-Derived Market Pricing:</strong> Spread and total prices are set directly from the cumulative mass of the score distribution, enforcing an exact bookmaker hold (overround <math><mrow><mo>≈</mo><mn>4.76</mn><mi>%</mi></mrow></math> for standard <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>110</mn><mi>/</mi><mo>−</mo><mn>110</mn></mrow></math> lines).</li>
+<li><strong>Tie Resolution:</strong> Level scores are resolved with overtime simulation before pricing so no mass is stranded at a push.</li>
+</ol>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="./"><span>Previous</span>Introduction</a><a class="next" href="api.html"><span>Next</span>API reference</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/edge-spectrum/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#1-the-duced-framework">1. The DU/CED Framework</a></li>
+          <li class="sub"><a href="#parameters">Parameters</a></li>
+          <li><a href="#2-metric-semantics-dual-metric-reality">2. Metric Semantics &amp; Dual-Metric Reality</a></li>
+          <li class="sub"><a href="#metric-a-return-on-capital">Metric A: Return on Capital</a></li>
+          <li class="sub"><a href="#metric-b-cumulative-expected-turnover-cost">Metric B: Cumulative Expected Turnover Cost</a></li>
+          <li class="sub"><a href="#metric-c-ruin-point">Metric C: Ruin Point</a></li>
+          <li class="sub"><a href="#metric-d-ruin-risk-and-kelly-multiple-positive-edges-only">Metric D: Ruin Risk and Kelly Multiple (positive edges only)</a></li>
+          <li class="sub"><a href="#real-terms">Real terms</a></li>
+          <li><a href="#3-position-sizing-models">3. Position Sizing Models</a></li>
+          <li class="sub"><a href="#1-flat-betting">1. Flat Betting</a></li>
+          <li class="sub"><a href="#2-kelly-criterion-full-fractional">2. Kelly Criterion (Full &amp; Fractional)</a></li>
+          <li><a href="#4-simulator-score-generation-market-pricing">4. Simulator Score Generation &amp; Market Pricing</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <a class="mono" href="../">Edge Spectrum</a>
+    <div class="right">
+      <a href="https://github.com/ai-automation-tools/edge-spectrum">GitHub</a>
+      <a href="https://ai-automation-tools.dev/">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a> <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

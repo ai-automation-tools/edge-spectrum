@@ -16,13 +16,15 @@
 
 ## 🗺️ Documentation Directory
 
+**User docs** (how the measures work, the API) are on the [docs site](https://edge-spectrum.ai-automation-tools.dev/docs/). This folder holds the project docs.
+
 | Section / Document | Purpose | Scope |
 | :--- | :--- | :--- |
 | [**Run your own site**](self-hosting.md) | Demo versus full mode, Vercel deployment, environment variables, and local setup. | Getting Started |
 | [**🗺️ Product Roadmap**](ROADMAP.md) | Sequenced action items, milestone tracking, release gates, and feature pipelines. | All Hub Tools |
-| [**📐 Mathematical Methodology**](methodology.md) | The DU/CED framework, metric semantics (return on capital vs. turnover cost vs. ruin), and Kelly sizing. | Core Analysis |
+| [**📐 Mathematical Methodology**](https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html) *(docs site)* | The DU/CED framework, metric semantics (return on capital vs. turnover cost vs. ruin), and Kelly sizing. | Core Analysis |
 | [**🧭 Diagrams**](diagrams/README.md) | The hub data-flow diagram the [homepage](https://edge-spectrum.ai-automation-tools.dev/#sec-flow) shows: dataset → generated Spectrum page, registry → tiles and routes, simulator → serverless functions → ESPN and Gemini. Interactive, every node linked to its code, and drift-checked weekly. | All Hub Tools |
-| [**🔌 API Reference**](api.md) | The five method and path pairs under `/api/`: body, response, status codes, auth and cache headers. | Serverless API |
+| [**🔌 API Reference**](https://edge-spectrum.ai-automation-tools.dev/docs/api.html) *(docs site)* | The five method and path pairs under `/api/`: body, response, status codes, auth and cache headers. | Serverless API |
 | [**🤝 Contributing**](../CONTRIBUTING.md) | Ground rules, changing the dataset, the checks, and which paths the maintainer reviews. | All Hub Tools |
 | [**⚖️ Decisions**](decisions.md) | The standing choices in one table: date, decision, why, and where it's enforced. | All Hub Tools |
 | [**🗄️ Data Architecture**](data-architecture.md) | Canonical dataset schema (`EdgeRecord`), 15 asset/wagering categories, CI provenance ratchet, and collection pipelines. | Data Layer |
@@ -80,6 +82,6 @@ Edge Spectrum operates as a multi-tool web application hosted on **Vercel** with
 <p align="center">
   <a href="../README.md">← Repository Root</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="methodology.md">Methodology</a> ·
+  <a href="https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html">Methodology</a> ·
   <a href="data-architecture.md">Data Architecture</a>
 </p>

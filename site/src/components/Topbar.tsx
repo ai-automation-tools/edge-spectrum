@@ -21,6 +21,7 @@ export default function Topbar({ onPalette }: { onPalette: () => void }) {
   const items = [
     ...TOOLS.map((t) => ({ key: t.slug, label: t.title.split(' ')[0] === 'The' ? 'Spectrum' : t.title.split(/ &| and /)[0].replace(' Simulator', '').replace(' Converter', ''), href: t.href, kind: t.kind })),
     { key: 'setup', label: 'Your own site', href: '/setup', kind: 'route' as const },
+    { key: 'docs', label: 'Docs', href: '/docs/index.html', kind: 'static' as const },
   ];
   const activeKey = items.find((i) => i.kind === 'route' && (i.href === '/' ? pathname === '/' : pathname.startsWith(i.href)))?.key ?? null;
 
@@ -57,7 +58,7 @@ export default function Topbar({ onPalette }: { onPalette: () => void }) {
           <Mark />
           Edge <span className="text-sky-400">Spectrum</span>
         </Link>
-        <nav ref={navRef} className="relative ml-3 hidden items-center gap-0.5 md:flex" aria-label="Tools">
+        <nav ref={navRef} className="relative ml-3 hidden items-center gap-0.5 lg:flex" aria-label="Tools">
           {items.map((i) =>
             i.kind === 'route' ? (
               <Link key={i.key} to={i.href} data-key={i.key} aria-current={activeKey === i.key ? 'page' : undefined} className={linkCls(activeKey === i.key)}>{i.label}</Link>
@@ -91,7 +92,7 @@ export default function Topbar({ onPalette }: { onPalette: () => void }) {
             ref={menuBtn}
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700/80 text-zinc-300 md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700/80 text-zinc-300 lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -100,7 +101,7 @@ export default function Topbar({ onPalette }: { onPalette: () => void }) {
         </div>
       </div>
       {open && (
-        <nav aria-label="Menu" className="border-b border-zinc-800/70 bg-(--bg-2) md:hidden">
+        <nav aria-label="Menu" className="border-b border-zinc-800/70 bg-(--bg-2) lg:hidden">
           <Link to="/" aria-current={pathname === '/' ? 'page' : undefined} className="block border-t border-zinc-800/50 px-5 py-3 text-[15px] text-zinc-200">Home</Link>
           {items.map((i) =>
             i.kind === 'route' ? (

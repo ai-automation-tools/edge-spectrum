@@ -13,7 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="docs/README.md"><strong>Explore the docs »</strong></a>
+  <a href="https://edge-spectrum.ai-automation-tools.dev/docs/"><strong>Read the docs »</strong></a>
+  ·
+  <a href="docs/README.md">Project docs</a>
 </p>
 
 <p align="center">
@@ -191,7 +193,7 @@ edge-spectrum/
 │   ├── server.ts          # Express local dev server (proxies/runs Vite + serverless local engines)
 │   ├── package.json       # Scripts & node dependencies
 │   └── vercel.json        # Vercel configuration (SPA routing overrides & API serverless mappings)
-├── docs/                  # Roadmap, changelog, methodology, data and API references
+├── docs/                  # Project docs: roadmap, changelog, decisions, data architecture, self-hosting
 │   └── diagrams/          # Code-pinned Archify diagram of the hub (shown on the homepage)
 ├── scripts/               # build-diagram.mjs: builds and drift-checks docs/diagrams/ (docs tooling, not shipped)
 ├── data/                  # edge_dataset.md (generated from edges.ts) + edge_analysis12.md, the frozen V12 catalog
