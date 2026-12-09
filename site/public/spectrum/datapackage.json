@@ -2,8 +2,8 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "edge-spectrum",
   "title": "Edge Spectrum: returns and house edges across investing and gambling",
-  "description": "247 activities, from index funds to keno, each with an annual return (held assets) or an edge per decision (wagers), the evidence behind it, and where cited, its source, check date, window and method. Education only, not advice.",
-  "version": "2026-12-02+9f3f5276",
+  "description": "249 activities, from index funds to keno, each with an annual return (held assets) or an edge per decision (wagers), the evidence behind it, and where cited, its source, check date, window and method. Education only, not advice.",
+  "version": "2026-12-09+4f72a609",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -23,7 +23,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "hash": "sha256:9f3f5276c92b3a2d0afd7afa39a0fe6f0fecf859eae17766a6709e43c9eb0c66",
+      "hash": "sha256:4f72a609114267356b00f8e3eb1843765c21f2254404f1f87d2e55cf6113393d",
       "dialect": {
         "delimiter": ",",
         "lineTerminator": "\n",
@@ -170,7 +170,7 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "hash": "sha256:6bc947a11ed5ba1910923eef543bb44387247b8ac5b6b8cfb88bda4c02151b16",
+      "hash": "sha256:c3205868d02219c13bea8f71046b2842c9dcbe270c0b7c82d3f6ea2f292e64cc",
       "description": "The same records in the short-key shape the Spectrum page uses: n, cat, m, a (or e, du, ced, pay), ly, type, src, asOf, win, how, and b on math rows. Prefer edges.csv; this shape may change with the page."
     }
   ]
