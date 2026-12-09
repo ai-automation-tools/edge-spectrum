@@ -2,6 +2,10 @@
 
 ---
 
+## December 7, 2026 — Standard CSS mask on the card spotlight ring
+
+- **Site** *(After public release, Modern web platform)* The hover ring on every card (`.spot::before` in `site/src/index.css`) now declares the standard `mask` shorthand, with `exclude` compositing, after the `-webkit-mask` pair it keeps for older Safari. Before, only the prefixed mask and a lone `mask-composite` were set. In Chromium a hovered card renders pixel-identical before and after, in both themes, and `modern-web-guidance legacy-scan --guide complex-shapes` reports 0.
+
 ## December 5, 2026 — Code diagram refreshed
 
 - **Docs** Re-read the five cited files that changed since the pin (edges.ts, generate-edge-artifacts.ts, App.tsx, BacktesterApp.tsx, the Spectrum page) and rebuilt the hub data-flow diagram: 247 edge records, line ranges moved, no flow changed.
