@@ -30,9 +30,14 @@ if (entryGzip > MAX_ENTRY_GZIP) failures.push(`initial JS is ${entryGzip} bytes 
 // Editing that script without updating the hash blocks it in production: a page with no theme.
 const policy = JSON.parse(readFileSync(join(dist, '..', 'vercel.json'), 'utf8')).headers
   .flatMap((h) => h.headers).filter((h) => h.key.startsWith('Content-Security-Policy')).map((h) => h.value).join(' ');
-for (const [, body] of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) {
-  const hash = `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
-  if (!policy.includes(hash)) failures.push(`vercel.json's CSP does not allow the inline script in index.html: add ${hash} to script-src`);
+// The docs pages copy that script byte for byte, so the same hash covers them under the same policy.
+const docsDir = join(dist, 'docs');
+const pages = [['index.html', html], ...readdirSync(docsDir).filter((f) => f.endsWith('.html')).map((f) => [`docs/${f}`, readFileSync(join(docsDir, f), 'utf8')])];
+for (const [name, page] of pages) {
+  for (const [, body] of page.matchAll(/<script>([\s\S]*?)<\/script>/gi)) {
+    const hash = `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
+    if (!policy.includes(hash)) failures.push(`vercel.json's CSP does not allow the inline script in ${name}: add ${hash} to script-src, or copy index.html's script byte for byte`);
+  }
 }
 
 if (failures.length) {

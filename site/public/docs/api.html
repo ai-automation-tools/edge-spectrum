@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>API reference · Edge Spectrum docs</title>
+  <meta name="description" content="The four HTTP endpoints, five method and path pairs, that the site&#39;s pages call." />
+  <link rel="canonical" href="https://edge-spectrum.ai-automation-tools.dev/docs/api.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Edge Spectrum" />
+  <meta property="og:title" content="API reference · Edge Spectrum docs" />
+  <meta property="og:description" content="The four HTTP endpoints, five method and path pairs, that the site&#39;s pages call." />
+  <meta property="og:url" content="https://edge-spectrum.ai-automation-tools.dev/docs/api.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#060606" />
+  <!-- Byte-identical to the pre-paint script in site/index.html: the CSP in vercel.json allows it by that one hash, and check:bundle fails if they part. -->
+  <script>
+      // Apply the stored theme before first paint so a light-mode visitor never sees a dark
+      // flash. The fallback (dark) must match DEFAULT_THEME in src/theme.ts and the copy of
+      // this script in public/spectrum/index.html; all three share the edge-spectrum.theme key.
+      (function () {
+        var t = 'dark';
+        try { if (localStorage.getItem('edge-spectrum.theme') === 'light') t = 'light'; } catch (e) {}
+        document.documentElement.classList.add(t);
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f6f7');
+      })();
+    </script>
+  <link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="docs.css">
+  <script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Open source</strong> &middot; Apache-2.0 &middot; tools for pricing a bet or an asset honestly</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/edge-spectrum" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Edge Spectrum homepage">
+    <img src="../favicon.svg" alt="" width="24" height="24" />
+    Edge Spectrum
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Hub</a><a href="./" aria-current="true">Docs</a><a href="../spectrum/index.html">Spectrum</a><a href="../backtester">Backtester</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search" id="search">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the docs</span>
+        <input type="search" id="searchInput" placeholder="Search the docs" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="search-results" id="searchResults" role="region" aria-label="Search results" hidden>
+        <p class="search-status" id="searchStatus" role="status"></p>
+        <ul></ul>
+      </div>
+    </div>
+    <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the docs menu" aria-expanded="false" aria-controls="docsNav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="docs-nav" id="docsNav" aria-label="Docs">
+    <div class="nav-site">
+      <a href="../">Hub</a><a href="../spectrum/index.html">Spectrum</a><a href="../backtester">Backtester</a>
+    </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g0">Using Edge Spectrum</p>
+        <ul aria-labelledby="nav-g0">
+          <li><a href="./" data-page>Introduction</a></li>
+          <li><a href="methodology.html" data-page>Methodology</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g1">Reference</p>
+        <ul aria-labelledby="nav-g1">
+          <li><a href="api.html" data-page aria-current="page">API reference</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label" id="nav-g2">Project</p>
+        <ul aria-labelledby="nav-g2">
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/self-hosting.md" class="ext">Self-hosting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/data-architecture.md" class="ext">Data architecture<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/ROADMAP.md" class="ext">Roadmap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/CHANGELOG.md" class="ext">Change log<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/decisions.md" class="ext">Decisions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+  </nav>
+
+  <main class="article" id="main">
+    <p class="crumb">Reference</p>
+    <h1>API reference</h1>
+    <p class="lede">The four HTTP endpoints, five method and path pairs, that the site&#39;s pages call.</p>
+    <div class="prose">
+<p>Every endpoint is served twice: by a Vercel function in <code>site/api/</code> in production, and by the
+Express server in <code>site/server.ts</code> in local dev. Both are thin adapters over one function in
+<code>site/src/server/</code>, which is where the behaviour below lives. Every response is JSON, and every
+error body is <code>{ &quot;error&quot;: string }</code>, plus <code>details</code> where noted.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">Path</th>
+<th align="left">Shared logic</th>
+<th align="left">Auth</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>POST</code></td>
+<td align="left"><code>/api/backtest</code></td>
+<td align="left"><code>backtestRoute</code> in <code>src/server/backtest.ts</code></td>
+<td align="left">none</td>
+</tr>
+<tr>
+<td align="left"><code>GET</code></td>
+<td align="left"><code>/api/espn-scoreboard</code></td>
+<td align="left"><code>espnScoreboardRoute</code> in <code>src/server/espn.ts</code></td>
+<td align="left">none</td>
+</tr>
+<tr>
+<td align="left"><code>GET</code></td>
+<td align="left"><code>/api/advisor-auth</code></td>
+<td align="left"><code>sessionStatus</code> in <code>src/server/auth.ts</code></td>
+<td align="left">none</td>
+</tr>
+<tr>
+<td align="left"><code>POST</code></td>
+<td align="left"><code>/api/advisor-auth</code></td>
+<td align="left"><code>attemptUnlock</code> / <code>logout</code> in <code>src/server/auth.ts</code></td>
+<td align="left">full mode only</td>
+</tr>
+<tr>
+<td align="left"><code>POST</code></td>
+<td align="left"><code>/api/strategy-advisor</code></td>
+<td align="left"><code>advisorRoute</code> in <code>src/server/advisor.ts</code></td>
+<td align="left">full mode and a session cookie</td>
+</tr>
+</tbody></table></div>
+<p>On Vercel each function answers <strong>405</strong> to any other method. Locally, Express sends a method it
+has no route for to the SPA instead, and answers malformed JSON with its own 400 page rather than
+the JSON error below.</p>
+<p>The two open endpoints, <code>/api/backtest</code> and <code>/api/espn-scoreboard</code>, each take at most 60 requests a
+minute from one client (<code>publicLimit</code> in <code>src/server/publicLimit.ts</code>). Past that they answer <strong>429</strong>
+with a <code>Retry-After</code> header in seconds. The count lives in process memory, so on Vercel each warm
+instance keeps its own.</p>
+<hr>
+<h2 id="post-apibacktest" tabindex="-1"><code>POST /api/backtest</code></h2>
+<p>Runs one strategy over the simulated seasons. Nothing leaves the server.</p>
+<p><strong>Body:</strong> a strategy, validated by <code>strategySchema</code> in <code>src/server/strategySchema.ts</code> (bounds and
+lists in <code>src/strategyBounds.ts</code>):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="left">Type</th>
+<th align="left">Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>sport</code></td>
+<td align="left">string</td>
+<td align="left"><code>NFL</code>, <code>NBA</code>, <code>MLB</code> or <code>NHL</code></td>
+</tr>
+<tr>
+<td align="left"><code>startYear</code>, <code>endYear</code></td>
+<td align="left">integer</td>
+<td align="left">2000 to 2025, <code>endYear</code> not before <code>startYear</code></td>
+</tr>
+<tr>
+<td align="left"><code>betType</code></td>
+<td align="left">string</td>
+<td align="left"><code>moneyline</code>, <code>spread</code> or <code>totals</code></td>
+</tr>
+<tr>
+<td align="left"><code>sideSelection</code></td>
+<td align="left">string</td>
+<td align="left">one of <code>SIDE_SELECTIONS</code>; <code>over</code> and <code>under</code> only with <code>totals</code>, and only they</td>
+</tr>
+<tr>
+<td align="left"><code>streakFilter</code></td>
+<td align="left">string</td>
+<td align="left"><code>any</code> (default), <code>after_win</code>, <code>after_loss</code>, <code>hot_streak_3plus</code>, <code>cold_streak_3plus</code>; must be <code>any</code> for <code>totals</code></td>
+</tr>
+<tr>
+<td align="left"><code>unitSize</code></td>
+<td align="left">number</td>
+<td align="left">above 0, at most 1,000,000</td>
+</tr>
+<tr>
+<td align="left"><code>startingBankroll</code></td>
+<td align="left">number</td>
+<td align="left">above 0, at most 1,000,000,000</td>
+</tr>
+<tr>
+<td align="left"><code>oddsMin</code>, <code>oddsMax</code></td>
+<td align="left">number, optional</td>
+<td align="left">American odds within ±100,000</td>
+</tr>
+<tr>
+<td align="left"><code>spreadMin</code>, <code>spreadMax</code></td>
+<td align="left">number, optional</td>
+<td align="left">0 to 100 points</td>
+</tr>
+<tr>
+<td align="left"><code>totalMin</code>, <code>totalMax</code></td>
+<td align="left">number, optional</td>
+<td align="left">0 to 500 points</td>
+</tr>
+<tr>
+<td align="left"><code>id</code></td>
+<td align="left">string, optional</td>
+<td align="left">at most 128 characters</td>
+</tr>
+</tbody></table></div>
+<p>A min above its max is rejected (<code>rangeIssues</code>).</p>
+<p><strong>200:</strong> <code>BacktestResponse</code> (<code>src/types.ts</code>): <code>summary</code> (bets, win rate, ROI, drawdown, Kelly,
+breakeven, Wilson interval, p-value, and <code>bustedAtBet</code> / <code>bustedOn</code> when the bankroll ran out),
+<code>profitHistory</code> (thinned to at most 1,500 points), <code>gamesPreview</code> (the last <code>previewLimit</code> wagers)
+and <code>totalGames</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Status</th>
+<th align="left">When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">400</td>
+<td align="left">Body is not valid JSON, or fails the schema. <code>details</code> lists each issue</td>
+</tr>
+<tr>
+<td align="left">429</td>
+<td align="left">Over 60 calls in a minute from this client</td>
+</tr>
+<tr>
+<td align="left">500</td>
+<td align="left">The engine failed</td>
+</tr>
+</tbody></table></div>
+<h2 id="get-apiespn-scoreboard" tabindex="-1"><code>GET /api/espn-scoreboard</code></h2>
+<p>A proxy for ESPN&#39;s unofficial public scoreboard. See the ESPN rows in <a href="https://github.com/ai-automation-tools/edge-spectrum/blob/main/docs/UPSTREAMS.md"><code>UPSTREAMS.md</code></a>.</p>
+<p><strong>Query:</strong> <code>sport</code> (<code>NFL</code> default, <code>NBA</code>, <code>MLB</code>, <code>NHL</code>; case-insensitive), <code>date</code> (optional,
+<code>YYYYMMDD</code> or <code>YYYYMMDD-YYYYMMDD</code>). Each may appear once.</p>
+<p><strong>200:</strong> <code>{ sport, date, games[] }</code>; each game carries ids, teams, scores, status and the book&#39;s
+spread, total and moneylines where ESPN sends them. On Vercel the 200 carries
+<code>Cache-Control: s-maxage=30, stale-while-revalidate=120</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Status</th>
+<th align="left">When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">400</td>
+<td align="left">Unknown sport, malformed date, or a parameter given twice</td>
+</tr>
+<tr>
+<td align="left">429</td>
+<td align="left">Over 60 calls in a minute from this client; cached 200s don&#39;t count</td>
+</tr>
+<tr>
+<td align="left">504</td>
+<td align="left">ESPN did not answer within 8 seconds</td>
+</tr>
+<tr>
+<td align="left">500</td>
+<td align="left">ESPN answered with an error or something unreadable</td>
+</tr>
+</tbody></table></div>
+<h2 id="get-apiadvisor-auth" tabindex="-1"><code>GET /api/advisor-auth</code></h2>
+<p>Reports the advisor&#39;s state so the page knows what to show. Never an error.</p>
+<p><strong>200:</strong> <code>{ mode: &quot;demo&quot; | &quot;full&quot;, configured: boolean, authed: boolean }</code>. <code>configured</code> is true
+when both <code>ADVISOR_PASSCODE</code> and <code>ADVISOR_SECRET</code> are set. Sent with <code>Cache-Control: no-store</code>.</p>
+<h2 id="post-apiadvisor-auth" tabindex="-1"><code>POST /api/advisor-auth</code></h2>
+<p><strong>Body:</strong> <code>{ &quot;passcode&quot;: string }</code> to open a session, or <code>{ &quot;action&quot;: &quot;logout&quot; }</code> to close it.</p>
+<p><strong>200:</strong> <code>{ authed: true }</code> with a <code>Set-Cookie</code> for the 7-day session (<code>HttpOnly</code>, <code>SameSite=Lax</code>,
+<code>Secure</code> in production), or <code>{ authed: false }</code> with a clearing cookie on logout. Sent with
+<code>Cache-Control: no-store</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Status</th>
+<th align="left">When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">401</td>
+<td align="left">Wrong passcode</td>
+</tr>
+<tr>
+<td align="left">403</td>
+<td align="left">Demo mode (<code>EDGE_SPECTRUM_MODE</code> is not exactly <code>full</code>)</td>
+</tr>
+<tr>
+<td align="left">429</td>
+<td align="left">Too many failed attempts; try again in a few minutes</td>
+</tr>
+<tr>
+<td align="left">503</td>
+<td align="left">Full mode without <code>ADVISOR_PASSCODE</code> or <code>ADVISOR_SECRET</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="post-apistrategy-advisor" tabindex="-1"><code>POST /api/strategy-advisor</code></h2>
+<p>Asks Gemini about a strategy, or about the Edge Spectrum dataset. This is the only endpoint that spends
+money, so it fails closed. A question whose words match activity names or categories carries those rows
+(figure, basis, source, check date) into the prompt, at most 12, and the model is told to answer from them
+and name their sources (<code>src/server/edgeContext.ts</code>, audit PROD-15). Demo mode never calls the model, so it
+is unchanged.</p>
+<p><strong>Body:</strong> <code>{ &quot;prompt&quot;: string, &quot;currentStrategy&quot;?: Strategy, &quot;lastRun&quot;?: BacktestSummary }</code>. The prompt is
+required and at most 1,000 characters. <code>lastRun</code> is the run on screen; only its finite numbers reach the
+model, rounded (<code>runContext</code>).</p>
+<p><strong>200:</strong> <code>{ analysis: string, suggestedTemplates: StrategyTemplate[] }</code>, validated by <code>parseAdvice</code>
+before it is sent; a template the backtest schema would reject is dropped. Each answered call writes one
+JSON line to the function log (<code>event: &quot;advisor_call&quot;</code>, model, latency in ms, prompt, output and total
+tokens, template count, whether dataset rows went in) and never the prompt or reply text (audit AI-06).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th align="left">Status</th>
+<th align="left">When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">400</td>
+<td align="left">Body is not valid JSON, the prompt is missing or empty, or it is over 1,000 characters</td>
+</tr>
+<tr>
+<td align="left">401</td>
+<td align="left">No valid session cookie</td>
+</tr>
+<tr>
+<td align="left">403</td>
+<td align="left">Demo mode</td>
+</tr>
+<tr>
+<td align="left">429</td>
+<td align="left">Over 10 calls in an hour for this session or this address</td>
+</tr>
+<tr>
+<td align="left">502</td>
+<td align="left">The model&#39;s reply was empty, not JSON, or not the asked-for shape</td>
+</tr>
+<tr>
+<td align="left">503</td>
+<td align="left">Not configured (as above), or the day&#39;s <code>ADVISOR_DAILY_LIMIT</code> is spent</td>
+</tr>
+<tr>
+<td align="left">504</td>
+<td align="left">The model did not answer in time</td>
+</tr>
+<tr>
+<td align="left">500</td>
+<td align="left">The model could not be reached (key or model id wrong)</td>
+</tr>
+</tbody></table></div>
+<p>The limits are held in process memory, so each server instance counts on its own.</p>
+<hr>
+<p><code>npm run check:deployment</code> holds the gate, the limits and the 400 / 404 / 504 answers of these
+handlers with no network call. A change to any status code above belongs in that script too.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="methodology.html"><span>Previous</span>Methodology</a></nav>
+    <p class="page-foot">Something wrong or missing on this page? <a href="https://github.com/ai-automation-tools/edge-spectrum/issues">Open an issue</a>.</p>
+  </main>
+
+  <aside class="toc" aria-labelledby="tocLabel">
+    <p class="nav-label" id="tocLabel">On this page</p>
+    <ul>
+          <li><a href="#post-apibacktest">POST /api/backtest</a></li>
+          <li><a href="#get-apiespn-scoreboard">GET /api/espn-scoreboard</a></li>
+          <li><a href="#get-apiadvisor-auth">GET /api/advisor-auth</a></li>
+          <li><a href="#post-apiadvisor-auth">POST /api/advisor-auth</a></li>
+          <li><a href="#post-apistrategy-advisor">POST /api/strategy-advisor</a></li>
+    </ul>
+    <a class="to-top" href="#main">Back to top</a>
+  </aside>
+</div>
+
+<footer>
+  <div class="row">
+    <a class="mono" href="../">Edge Spectrum</a>
+    <div class="right">
+      <a href="https://github.com/ai-automation-tools/edge-spectrum">GitHub</a>
+      <a href="https://ai-automation-tools.dev/">More tools</a>
+      <a href="https://ai-automation-tools.dev/cookies.html">Cookies</a> <a href="#" data-ail-consent="manage">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://ai-automation-tools.dev/consent.js" defer></script>
+</body>
+</html>

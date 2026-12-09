@@ -27,7 +27,7 @@ async function expect(label, run) {
 }
 const type = (res) => res.headers.get('content-type') ?? '';
 
-for (const path of ['/', '/spectrum/index.html', '/backtester', '/odds', '/parlay', '/setup']) {
+for (const path of ['/', '/spectrum/index.html', '/backtester', '/odds', '/parlay', '/setup', '/docs/', '/docs/methodology.html', '/docs/api.html']) {
   await expect(path, async () => {
     const res = await get(path);
     return res.status === 200 && type(res).includes('text/html') ? null : `HTTP ${res.status} ${type(res)}`;

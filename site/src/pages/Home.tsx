@@ -244,13 +244,14 @@ export default function Home() {
               <Card accent="sky" still className="p-5">
                 <Eyebrow>Read on</Eyebrow>
                 {[
-                  { href: `${REPOSITORY_URL}/blob/main/docs/methodology.md`, title: 'Methodology', sub: 'The DU/CED framework and the three measures' },
+                  { href: '/docs/index.html', title: 'Docs', sub: 'How the measures work, and the API the pages call' },
+                  { href: '/docs/methodology.html', title: 'Methodology', sub: 'The DU/CED framework and the three measures' },
                   { href: `${REPOSITORY_URL}/blob/main/docs/data-architecture.md`, title: 'Data architecture', sub: `How the ${EDGES.length} records flow to every copy` },
                   { href: `${REPOSITORY_URL}/blob/main/docs/CHANGELOG.md`, title: 'Change log', sub: 'What changed, with the measurements' },
                   { href: `${REPOSITORY_URL}/blob/main/docs/ROADMAP.md`, title: 'Roadmap', sub: 'What is planned next, and what is left before launch' },
                   { href: REPOSITORY_URL, title: 'github.com/ai-automation-tools/edge-spectrum', sub: 'Source for everything on this page' },
                 ].map((l, i) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`group flex items-start gap-3 py-3 text-zinc-200 ${i ? 'border-t border-zinc-800/60' : 'pt-2'}`}>
+                  <a key={l.href} href={l.href} {...(l.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className={`group flex items-start gap-3 py-3 text-zinc-200 ${i ? 'border-t border-zinc-800/60' : 'pt-2'}`}>
                     <BookOpen className="mt-[3px] h-4 w-4 flex-none text-zinc-500" strokeWidth={1.6} />
                     <span><b className="block font-medium group-hover:text-white light:group-hover:text-zinc-50">{l.title}</b><small className="text-[12.5px] text-zinc-500">{l.sub}</small></span>
                   </a>

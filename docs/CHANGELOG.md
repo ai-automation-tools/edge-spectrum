@@ -2,6 +2,12 @@
 
 ---
 
+## December 8, 2026 — User docs move onto the site
+
+- **Docs** *(Docs site)* The methodology and the API reference now live at `edge-spectrum.ai-automation-tools.dev/docs/` (`site/public/docs/`), with an Introduction page: grouped sidebar, outline, search, copy buttons, Light | Dark on the hub's theme key, self-hosted fonts. The methodology's formulas are native MathML, pre-rendered once, so the page loads no math library. The two Markdown copies are deleted; the self-hosting guide (setup) and the project docs stay in `docs/`, linked from the sidebar.
+- **Site** The top bar, the ⌘K palette and the home page's Read on card link the docs pages instead of GitHub, and the sitemap, the 404 page and the daily live check list them. The top bar's links now show from 1024px; below that the menu holds them, where at 768 to 900px they had run off the edge.
+- **Checks** `check:bundle` holds each docs page's inline theme script to the CSP hash as well as the app's, and the build retargets the docs pages for a fork the way it does the Spectrum page.
+
 ## December 7, 2026 — Standard CSS mask on the card spotlight ring
 
 - **Site** *(After public release, Modern web platform)* The hover ring on every card (`.spot::before` in `site/src/index.css`) now declares the standard `mask` shorthand, with `exclude` compositing, after the `-webkit-mask` pair it keeps for older Safari. Before, only the prefixed mask and a lone `mask-composite` were set. In Chromium a hovered card renders pixel-identical before and after, in both themes, and `modern-web-guidance legacy-scan --guide complex-shapes` reports 0.

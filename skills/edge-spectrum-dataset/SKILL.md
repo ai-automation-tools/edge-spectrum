@@ -182,6 +182,6 @@ the result. That creates a contract in an unusual place:
 | For | See |
 |:---|:---|
 | The three measures, ruin point, and the banner contract in full | [`references/measures.md`](references/measures.md) |
-| The DU/CED framework and ruin formulas | the repo's `docs/methodology.md` |
+| The DU/CED framework and ruin formulas | the docs site's [Methodology](https://edge-spectrum.ai-automation-tools.dev/docs/methodology.html) page (`site/public/docs/methodology.html`) |
 | Why the two measures are no longer on one axis | `docs/ideas/hub_improvement_plan.md` §8 |
 | The `/spectrum` tile and hub registry | the `edge-spectrum-hub-tool` skill |
