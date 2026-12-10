@@ -2,6 +2,10 @@
 
 ---
 
+## December 9, 2026 — Two new activities
+
+- **Data** Added **Horse Racing Win / Place (Japan, JRA)** (−20.0%, Horse Racing & Pari-Mutuel) and **Texas All or Nothing** (−44.02%, Lottery). Sources: JRA's `jra.go.jp/kouza/baken/index.html` (80.00% payout rate on win and place, in force since 2014-06-07) and Wizard of Odds' `/games/lottery/texas-lottery/` (the 12-of-24 prize table; the 55.98% return was recomputed from the combinatorics), both read 2026-12-09. Record count and cited count in the baseline move to 249 and 228.
+
 ## December 8, 2026 — User docs move onto the site
 
 - **Docs** *(Docs site)* The methodology and the API reference now live at `edge-spectrum.ai-automation-tools.dev/docs/` (`site/public/docs/`), with an Introduction page: grouped sidebar, outline, search, copy buttons, Light | Dark on the hub's theme key, self-hosted fonts. The methodology's formulas are native MathML, pre-rendered once, so the page loads no math library. The two Markdown copies are deleted; the self-hosting guide (setup) and the project docs stay in `docs/`, linked from the sidebar.
