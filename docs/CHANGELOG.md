@@ -2,6 +2,10 @@
 
 ---
 
+## December 12, 2026 — Hub data-flow diagram re-pinned
+
+- **Docs** Weekly diagram check: the edge count in the diagram is now 249 (two records added on December 9) and the Spectrum page's cited range moved two lines. Rebuilt with --pin-head.
+
 ## December 9, 2026 — Two new activities
 
 - **Data** Added **Horse Racing Win / Place (Japan, JRA)** (−20.0%, Horse Racing & Pari-Mutuel) and **Texas All or Nothing** (−44.02%, Lottery). Sources: JRA's `jra.go.jp/kouza/baken/index.html` (80.00% payout rate on win and place, in force since 2014-06-07) and Wizard of Odds' `/games/lottery/texas-lottery/` (the 12-of-24 prize table; the 55.98% return was recomputed from the combinatorics), both read 2026-12-09. Record count and cited count in the baseline move to 249 and 228.
