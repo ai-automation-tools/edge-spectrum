@@ -2,6 +2,12 @@
 
 ---
 
+## December 14, 2026 — Standard scrollbar properties
+
+- **Site** *(After public release, Modern web platform)* The hub's scrollbars are now set with `scrollbar-width: thin` on every element and `scrollbar-color` (the same zinc thumb on the page background) on `html`, so Firefox gets the thin themed bars Chrome had. The `::-webkit-scrollbar` rules stay for Safari before 26.2, inside `@supports not (scrollbar-color: auto)`, which also resets the width so they still apply there. Chrome now draws its own thin bar: 10 px where the old rule gave 6 px, with a square thumb and no hover shade. `modern-web-guidance legacy-scan --guide customize-scrollbar-color-and-thickness` reports 0.
+- **Checks** `check:spectrum-browser` reads the computed scrollbar width and colour on the home page; it fails on the old rules.
+- **Repo** `.gitattributes` pins `site/index.html` and the docs pages to LF. A Windows checkout with `core.autocrlf` turned the docs pages CRLF, so their inline theme script no longer matched `index.html`'s and `check:bundle` failed locally; CI and Vercel were unaffected.
+
 ## December 12, 2026 — Hub data-flow diagram re-pinned
 
 - **Docs** Weekly diagram check: the edge count in the diagram is now 249 (two records added on December 9) and the Spectrum page's cited range moved two lines. Rebuilt with --pin-head.
