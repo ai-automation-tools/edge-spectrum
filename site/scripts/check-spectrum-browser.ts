@@ -357,6 +357,14 @@ try {
   await home.waitForFunction(() => [...document.querySelectorAll('.reveal')].every((e) => e.classList.contains('in') && getComputedStyle(e).opacity === '1'), null, { timeout: 5_000 })
     .catch(() => check(false, 'a Reveal section never became visible after scrolling'));
   check(await home.getByRole('img', { name: /^All \d+ records on two lanes/ }).count() === 1, 'the hero strip has no text alternative');
+  // Standard scrollbar properties, so Firefox gets the thin themed bars too: width on every element, colour from html.
+  const sb = await home.evaluate(() => {
+    const div = document.body.appendChild(document.createElement('div'));
+    const out = { inner: getComputedStyle(div).scrollbarWidth, color: getComputedStyle(div).scrollbarColor, page: getComputedStyle(document.documentElement).scrollbarColor };
+    div.remove();
+    return out;
+  });
+  check(sb.inner === 'thin' && sb.page !== 'auto' && sb.color === sb.page, `scrollbars are not thin and themed through the standard properties: ${JSON.stringify(sb)}`);
   await home.goto(PAGE_URL);
   await home.waitForFunction(() => /activities, from/.test(document.getElementById('chart')?.getAttribute('aria-label') ?? ''), null, { timeout: 30_000 })
     .catch(() => check(false, 'the Spectrum chart has no generated label'));
@@ -373,4 +381,4 @@ if (failures.length > 0) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log('Browser check passed. Spectrum: loads clean with self-hosted fonts and no off-site request, pins, survives reload, re-themes, places "You" and keeps its form through hover and Play, shows a "You" name as text, compares, embeds, keeps focus through pin and unpin, puts the chart first on a phone, and leaves touch scrolling alone. Backtester: a failed run clears the old result, an inverted range is never sent, totals hide the streak filter, the CSV holds every wager, the luck panel draws the fan and the season split. Kelly: half Kelly at -110, 55% stakes $27.50. Accessibility: the run is announced, the game log pages and sorts, toggles and tabs expose their state, charts have text, the palette holds focus, calculator errors say why, and the help-line line sits by each tool.');
+console.log('Browser check passed. Spectrum: loads clean with self-hosted fonts and no off-site request, pins, survives reload, re-themes, places "You" and keeps its form through hover and Play, shows a "You" name as text, compares, embeds, keeps focus through pin and unpin, puts the chart first on a phone, and leaves touch scrolling alone. Backtester: a failed run clears the old result, an inverted range is never sent, totals hide the streak filter, the CSV holds every wager, the luck panel draws the fan and the season split. Kelly: half Kelly at -110, 55% stakes $27.50. Accessibility: the run is announced, the game log pages and sorts, toggles and tabs expose their state, charts have text, the palette holds focus, calculator errors say why, the help-line line sits by each tool, and scrollbars are thin and themed through the standard properties.');
