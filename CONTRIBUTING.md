@@ -6,7 +6,7 @@ are the ones that land.
 
 ## Before you start
 
-Read [`AGENTS.md`](AGENTS.md) (how the repo is laid out and the rules that bite) and
+Read [`AGENTS.md`](AGENTS.md) (the rules that bite; the file layout is in `docs/README.md`) and
 [`docs/README.md`](docs/README.md) (the docs map and what every check holds). The open work is in
 [`docs/ROADMAP.md`](docs/ROADMAP.md); an item there is a good place to start.
 

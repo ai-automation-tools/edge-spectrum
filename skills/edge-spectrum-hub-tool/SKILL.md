@@ -122,7 +122,7 @@ the first place to look.
 6. `npm run lint` — `tsc --noEmit` catches an accent key that is not in the union.
 7. `npm run dev` and **click the tile**, then reload on the deep link. A bad `href` lands on the
    not-found page; a path missing from `vercel.json` only fails in production.
-8. Update `AGENTS.md`'s layout block if the tool added a directory.
+8. Update the *Source layout* block in `docs/README.md` if the tool added a directory.
 
 ---
 

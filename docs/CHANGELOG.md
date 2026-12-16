@@ -2,6 +2,10 @@
 
 ---
 
+## December 16, 2026 — AGENTS.md slimmed
+
+- **Repo** `AGENTS.md` 280 → 116 lines: the 65-line layout tree moved word for word to a new *Source layout* section in `docs/README.md` (the hub-tool skill now points there), the "CI stopped appearing on PRs" troubleshooting note moved to the testing section of `docs/README.md`, and the Gemini model-retirement step moved under the table in `docs/UPSTREAMS.md`. Cut: the stack list, the merge history, the rate-limit numbers (in `auth.ts`, `publicLimit.ts` and the docs site's `api.html`), the `@types/react-dom` note and the duplicated route recipe. Every boundary stays: deploy only by merge, demo mode by default, server-side key, the fail-closed advisor gate, noreply identity, and no pushes from pre-rewrite clones. No code changed.
+
 ## December 14, 2026 — Standard scrollbar properties
 
 - **Site** *(After public release, Modern web platform)* The hub's scrollbars are now set with `scrollbar-width: thin` on every element and `scrollbar-color` (the same zinc thumb on the page background) on `html`, so Firefox gets the thin themed bars Chrome had. The `::-webkit-scrollbar` rules stay for Safari before 26.2, inside `@supports not (scrollbar-color: auto)`, which also resets the width so they still apply there. Chrome now draws its own thin bar: 10 px where the old rule gave 6 px, with a square thumb and no hover shade. `modern-web-guidance legacy-scan --guide customize-scrollbar-color-and-thickness` reports 0.
