@@ -53,7 +53,7 @@ gets in.
 3. Add `"check:<name>": "tsx scripts/check-<name>.ts"` to `package.json`.
 4. Add `npm run check:<name>` to the `verify` script in `package.json`, before `npm run build`.
    CI runs `verify`, so that is the whole wiring.
-5. Note the module in `AGENTS.md`'s layout block, saying which script holds it.
+5. Note the module in the *Source layout* block in `docs/README.md`, saying which script holds it.
 
 Step 4 is the one people skip. A guard nobody runs is a comment.
 
