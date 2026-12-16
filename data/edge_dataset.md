@@ -5,7 +5,7 @@
 > `site/src/data/edges.ts`, the single source of truth for this dataset. Edit that file and regenerate;
 > CI runs `npm run gen:edges -- --check` and fails the build on drift.
 
-**Records:** 249 · **Categories:** 15 · **Layers:** 221 raw · 9 fee · 19 tax
+**Records:** 252 · **Categories:** 15 · **Layers:** 224 raw · 9 fee · 19 tax
 
 **Licence:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`). Credit "Edge Spectrum" and keep each
 record's `source`: the figures are facts compiled from the publishers named there. The code is Apache-2.0.
@@ -46,8 +46,8 @@ category cites under 50% of its rows (bold below). No category is under it.
 | Insurance & Annuities | 11 | 8 | 73% | 0 | 8 | 3 |
 | Trading & Derivatives | 10 | 8 | 80% | 0 | 6 | 4 |
 | Sports Betting | 22 | 20 | 91% | 12 | 8 | 2 |
-| Horse Racing & Pari-Mutuel | 9 | 9 | 100% | 0 | 9 | 0 |
-| Casino Gambling | 49 | 49 | 100% | 47 | 1 | 1 |
+| Horse Racing & Pari-Mutuel | 11 | 11 | 100% | 0 | 11 | 0 |
+| Casino Gambling | 50 | 50 | 100% | 48 | 1 | 1 |
 | Poker & Skill-Based | 10 | 6 | 60% | 0 | 6 | 4 |
 | Prediction Markets | 11 | 11 | 100% | 0 | 11 | 0 |
 | Lottery | 14 | 14 | 100% | 6 | 8 | 0 |
@@ -318,7 +318,7 @@ section 8 for why the two measures are no longer plotted on one axis.
 
 ## 11. Horse Racing & Pari-Mutuel
 
-**Records:** 9
+**Records:** 11
 
 ### Games — linear model
 
@@ -333,10 +333,12 @@ section 8 for why the two measures are no longer plotted on one axis.
 | 7 | Horse Racing Pick 4 / Pick 6 | -24.0% | 0.5 | 1% | raw | published | ✓ |
 | 8 | Horse Racing Win / Place (Japan, JRA) | -20.0% | 3 | 2% | raw | published | ✓ |
 | 9 | Horse Racing Trifecta (Japan, JRA) | -27.5% | 2 | 1% | raw | published | ✓ |
+| 10 | Horse Racing Exacta / Trio (Japan, JRA) | -25.0% | 2 | 1% | raw | published | ✓ |
+| 11 | Horse Racing Win / Place / Show (NYRA) | -16.0% | 3 | 2% | raw | published | ✓ |
 
 ## 12. Casino Gambling
 
-**Records:** 49
+**Records:** 50
 
 ### Games — linear model
 
@@ -367,30 +369,31 @@ section 8 for why the two measures are no longer plotted on one axis.
 | 23 | Pai Gow Poker Insurance | -7.35% | 30 | 1% | raw | math | ✓ |
 | 24 | Pai Gow Poker Emperor's Challenge | -4.17% | 30 | 1% | raw | math | ✓ |
 | 25 | Pai Gow Poker Jokolor | -3.9% | 30 | 1% | raw | math | ✓ |
-| 26 | Craps Hard 4 / Hard 10 | -11.11% | 40 | 1% | raw | math | ✓ |
-| 27 | Pai Gow Poker | -2.51% | 30 | 3% | raw | math | ✓ |
-| 28 | Roulette Single Zero | -2.7% | 40 | 3% | raw | math | ✓ |
-| 29 | Sic Bo Big / Small | -2.78% | 40 | 2% | raw | math | ✓ |
-| 30 | Four Card Poker Ante | -2.79% | 30 | 3% | raw | math | ✓ |
-| 31 | Casino War | -2.88% | 50 | 2% | raw | math | ✓ |
-| 32 | Three Card Poker | -3.37% | 40 | 3% | raw | math | ✓ |
-| 33 | Let It Ride | -3.51% | 30 | 3% | raw | math | ✓ |
-| 34 | Four Card Poker Aces Up | -3.89% | 30 | 1% | raw | math | ✓ |
-| 35 | Online Slots 96% RTP | -4.0% | 600 | 0.5% | raw | math | ✓ |
-| 36 | Mississippi Stud | -4.91% | 30 | 3% | raw | math | ✓ |
-| 37 | Slots Loose 95% | -5.0% | 500 | 0.5% | raw | math | ✓ |
-| 38 | Caribbean Stud | -5.22% | 30 | 3% | raw | math | ✓ |
-| 39 | Roulette Double Zero | -5.26% | 40 | 3% | raw | math | ✓ |
-| 40 | Slots Average 92% | -7.13% | 500 | 0.5% | raw | published | ✓ |
-| 41 | Slots Tight 85% | -15.0% | 500 | 0.5% | raw | math | ✓ |
-| 42 | Blackjack 21+3 | -3.24% | 60 | 1% | raw | math | ✓ |
-| 43 | Blackjack Perfect Pairs | -4.1% | 60 | 1% | raw | math | ✓ |
-| 44 | Baccarat Dragon Bonus (Player) | -2.65% | 50 | 1% | raw | math | ✓ |
-| 45 | Baccarat Tie (8:1) | -14.36% | 50 | 3% | raw | math | ✓ |
-| 46 | Big Six Wheel | -11.11% | 20 | 2% | raw | math | ✓ |
-| 47 | Craps Any Seven | -16.67% | 40 | 2% | raw | math | ✓ |
-| 48 | Keno 4-Spot | -25.94% | 10 | 1% | raw | math | ✓ |
-| 49 | Keno 10-Spot | -27.71% | 10 | 1% | raw | math | ✓ |
+| 26 | Pai Gow Poker Pai Gow'd | -6.44% | 30 | 1% | raw | math | ✓ |
+| 27 | Craps Hard 4 / Hard 10 | -11.11% | 40 | 1% | raw | math | ✓ |
+| 28 | Pai Gow Poker | -2.51% | 30 | 3% | raw | math | ✓ |
+| 29 | Roulette Single Zero | -2.7% | 40 | 3% | raw | math | ✓ |
+| 30 | Sic Bo Big / Small | -2.78% | 40 | 2% | raw | math | ✓ |
+| 31 | Four Card Poker Ante | -2.79% | 30 | 3% | raw | math | ✓ |
+| 32 | Casino War | -2.88% | 50 | 2% | raw | math | ✓ |
+| 33 | Three Card Poker | -3.37% | 40 | 3% | raw | math | ✓ |
+| 34 | Let It Ride | -3.51% | 30 | 3% | raw | math | ✓ |
+| 35 | Four Card Poker Aces Up | -3.89% | 30 | 1% | raw | math | ✓ |
+| 36 | Online Slots 96% RTP | -4.0% | 600 | 0.5% | raw | math | ✓ |
+| 37 | Mississippi Stud | -4.91% | 30 | 3% | raw | math | ✓ |
+| 38 | Slots Loose 95% | -5.0% | 500 | 0.5% | raw | math | ✓ |
+| 39 | Caribbean Stud | -5.22% | 30 | 3% | raw | math | ✓ |
+| 40 | Roulette Double Zero | -5.26% | 40 | 3% | raw | math | ✓ |
+| 41 | Slots Average 92% | -7.13% | 500 | 0.5% | raw | published | ✓ |
+| 42 | Slots Tight 85% | -15.0% | 500 | 0.5% | raw | math | ✓ |
+| 43 | Blackjack 21+3 | -3.24% | 60 | 1% | raw | math | ✓ |
+| 44 | Blackjack Perfect Pairs | -4.1% | 60 | 1% | raw | math | ✓ |
+| 45 | Baccarat Dragon Bonus (Player) | -2.65% | 50 | 1% | raw | math | ✓ |
+| 46 | Baccarat Tie (8:1) | -14.36% | 50 | 3% | raw | math | ✓ |
+| 47 | Big Six Wheel | -11.11% | 20 | 2% | raw | math | ✓ |
+| 48 | Craps Any Seven | -16.67% | 40 | 2% | raw | math | ✓ |
+| 49 | Keno 4-Spot | -25.94% | 10 | 1% | raw | math | ✓ |
+| 50 | Keno 10-Spot | -27.71% | 10 | 1% | raw | math | ✓ |
 
 ## 13. Poker & Skill-Based
 
