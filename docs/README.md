@@ -47,6 +47,79 @@ Edge Spectrum operates as a multi-tool web application hosted on **Vercel** with
 
 ---
 
+## 📁 Source layout
+
+What each file under `site/` holds and which check holds it. Moved here from `AGENTS.md` on 2026-12-16.
+
+```
+site/                 # ← the whole web app (Vercel Root Directory = site)
+  src/
+    tools.ts          # THE REGISTRY — single source of truth for every tool
+    App.tsx           # BrowserRouter shell (Topbar, ⌘K CommandPalette, SiteFooter), PAGE_META titles,
+                      #   one lazy() <Route> per route tool
+    pages/Home.tsx    # hub landing = tile grid, maps over tools.ts
+    pages/OddsConverter.tsx, pages/ParlayCalculator.tsx, pages/KellyCalculator.tsx   # Phase 6 calculators
+    pages/Setup.tsx   # /setup: deploy your own copy (full mode, your own Gemini key)
+    deployment.tsx    # demo/full mode from /api/advisor-auth, and the "View source" bar
+    theme.ts          # Light | Dark switch; dark on a first visit (docs/decisions.md)
+    projectLinks.ts   # the original's site and org URLs, applied only when building the original repo
+    presets.ts        # the backtester's Quick Presets and pure applyPreset — held by check-strategy-url.ts
+    liveGrading.ts    # grades a pick against ESPN's live scoreboard — held by check-live-grading.ts
+    monteCarlo.ts     # resampled equity fan ("How much was luck") and the in/out-of-sample season split — held by check-engine.ts
+    kelly.ts          # pure Kelly sizing: single, fractional, simultaneous, drawdown odds — held by
+                      #   scripts/check-odds.ts
+    ledgerCsv.ts      # the backtest game log's CSV download (every wager, bankroll after each)
+    odds.ts           # pure odds/de-vig/parlay math behind the calculators; no imports — held by
+                      #   scripts/check-odds.ts. Reuse it; do not re-derive conversions elsewhere
+    stats.ts          # pure hit-rate inference (breakeven, Wilson CI, exact binomial p-value) the
+                      #   backtest summary carries; no imports — held by scripts/check-stats.ts
+    calcUrl.ts        # query string → pre-filled /odds and /parlay state (the Spectrum inspector
+                      #   links into them); imports only odds.ts — held by scripts/check-calc-url.ts
+    strategyUrl.ts    # Strategy ⇄ /backtester query string (share links); checks against the
+                      #   strategyBounds.ts lists, not Zod — held by scripts/check-strategy-url.ts
+    components/CalcUi.tsx  # Panel / Select / Stat shared by the calculator pages
+    BacktesterApp.tsx # the Backtest Simulator (mounted at /backtester)
+    components/        # Backtester UI (Header, StrategyBuilder, ResultsDashboard, …)
+    server/            # backtest / espn / advisor logic + strategySchema.ts (Zod request
+                       #   validation) — imported by BOTH server.ts and api/. Also auth.ts (advisor
+                       #   passcode gate and limits), publicLimit.ts (per-client cap on the two open
+                       #   endpoints), edgeContext.ts (dataset rows for the advisor), deployment.ts (mode)
+    strategyBounds.ts  # the numeric limits and enum lists the schema enforces; no imports, so the strategy
+                       #   form can clamp to them without pulling Zod into the client bundle
+    data/edges.ts      # THE DATASET — the canonical edge records. Everything else that
+                       #   holds this data is generated from it; see AGENTS.md, *Single sources*
+    dataGenerator.ts, types.ts
+  scripts/            # not shipped: check-bundle.mjs (after build), check-live.mjs (the deployed site, run by the
+                      #   Registry drift workflow daily and after each production deploy), check-market.ts, check-engine.ts,
+                      #   check-spectrum.ts, check-odds.ts, check-stats.ts, check-strategy-url.ts, check-calc-url.ts,
+                      #   check-edges.ts, check-lines.ts, check-live-grading.ts, check-deployment.ts, check-fork-build.ts,
+                      #   check-spectrum-browser.ts, generate-edge-artifacts.ts (gen:edges)
+                      #   capture-lines.ts: the ESPN line collector (Actions 5.1/5.2), held by check-lines.ts;
+                      #   odds-api.ts is its opt-in The Odds API source
+                      #   digest-lines.ts: the daily line-movement digest (5.2a); grade-lines.ts: closing-line value
+                      #   for your own bets (5.4, local)
+                      #   capture-closes.ts: the Tiingo market-close collector (Action 5.3), held by check-lines.ts
+                      #   sample-spreads.ts: a one-off prediction-market spread sample, run by hand
+                      #   build-registry.mjs: GENERATES public/registry/ (the Cronsole catalog) — edit the
+                      #   templates there, never the output; --check in CI. check-registry-published.mjs
+                      #   is the daily drift check of the served copy
+  api/                # Vercel serverless: backtest.ts, espn-scoreboard.ts, strategy-advisor.ts, advisor-auth.ts
+  public/spectrum/    # the original Edge Spectrum Plotly viz, served static at /spectrum/index.html
+                      #   index.html's RAW block, edges.json, edges.csv and datapackage.json are GENERATED — do not hand-edit
+  public/docs/        # THE USER DOCS, served at /docs/: hand-edited HTML, the source (see AGENTS.md, *Docs site*)
+  public/fonts/       # self-hosted Inter and JetBrains Mono (Fontsource WOFF2, OFL), shared by the hub, Spectrum and docs
+  public/registry/    # GENERATED by build-registry.mjs; public/diagram/ is copied by scripts/build-diagram.mjs
+  public/counting.js  # opt-in page counts, loaded only after the org consent banner is accepted
+  index.html, server.ts, package.json, vite.config.ts, vercel.json, tsconfig.json
+data/ docs/ images/   # dataset doc, one frozen catalog, docs, the README logo (repo root, not deployed)
+docs/diagrams/        # code-pinned Archify diagram; hub-data-flow.json is the only file to edit
+scripts/build-diagram.mjs  # builds it and copies HTML+PNG into site/public/diagram/ (never edit
+                      #   those copies); --check = drift. Re-pin with --pin-head after cited code changes
+```
+
+
+---
+
 ## 🧪 Testing & Validation Invariants
 
 `npm run verify` (from `site/`) runs every check below in CI's order; the list it runs is that script in
@@ -71,7 +144,14 @@ Edge Spectrum operates as a multi-tool web application hosted on **Vercel** with
 - **`npm run build:registry -- --check`** — Fails if the generated Cronsole catalog in `site/public/registry/` is stale, if the README stops linking a template's gallery page, or if a template's `commandTemplate` changed without its `version` moving. Drop `-- --check` to write it.
 - **`npm run lint`** — TypeScript compilation check (`tsc --noEmit`).
 - **`npm run build`** — Production bundle generation via Vite.
-- **`npm run check:spectrum-browser`** — After a build, a Playwright smoke test of the built Spectrum page and the backtester form (`vite preview` on `dist/`, with `/api/backtest` answered by a real engine run): self-hosted Inter and JetBrains Mono loaded on the hub and the Spectrum page with no request to another host but the org consent banner, every hub section that fades in finishing visible after a scroll, the inspector (including an estimate's plausible range), the "Where do I sit?" form, accessibility states, the reader's row name, the Spectrum page's headings, focus through a keyboard pin and unpin, and its phone layout (the chart within 1,000 px, the rest behind **More controls**). The first local run needs `npx playwright install chromium`.
+- **`npm run check:spectrum-browser`** — After a build, a Playwright smoke test of the built Spectrum page and the backtester form (`vite preview` on `dist/`, with `/api/backtest` answered by a real engine run): self-hosted Inter and JetBrains Mono loaded on the hub and the Spectrum page with no request to another host but the org consent banner, every hub section that fades in finishing visible after a scroll, the hub's thin themed scrollbars set through the standard properties, the inspector (including an estimate's plausible range), the "Where do I sit?" form, accessibility states, the reader's row name, the Spectrum page's headings, focus through a keyboard pin and unpin, and its phone layout (the chart within 1,000 px, the rest behind **More controls**). The first local run needs `npx playwright install chromium`.
+
+
+If CI stops appearing on PRs while `npm`-equivalent manual runs still work, suspect the repository-level
+Actions master switch rather than the workflow file: `gh api repos/.../actions/permissions` reports
+`enabled: true` and Settings → Actions shows "Allow all actions" selected even when it is off, and
+`workflow_dispatch` keeps working. The only honest signal is the banner on the repo's **Actions tab**
+while logged in — "Workflows aren't being run on this repository", with an **Enable Actions** button.
 
 ---
 

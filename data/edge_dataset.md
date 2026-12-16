@@ -5,7 +5,7 @@
 > `site/src/data/edges.ts`, the single source of truth for this dataset. Edit that file and regenerate;
 > CI runs `npm run gen:edges -- --check` and fails the build on drift.
 
-**Records:** 247 · **Categories:** 15 · **Layers:** 219 raw · 9 fee · 19 tax
+**Records:** 249 · **Categories:** 15 · **Layers:** 221 raw · 9 fee · 19 tax
 
 **Licence:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`). Credit "Edge Spectrum" and keep each
 record's `source`: the figures are facts compiled from the publishers named there. The code is Apache-2.0.
@@ -46,11 +46,11 @@ category cites under 50% of its rows (bold below). No category is under it.
 | Insurance & Annuities | 11 | 8 | 73% | 0 | 8 | 3 |
 | Trading & Derivatives | 10 | 8 | 80% | 0 | 6 | 4 |
 | Sports Betting | 22 | 20 | 91% | 12 | 8 | 2 |
-| Horse Racing & Pari-Mutuel | 8 | 8 | 100% | 0 | 8 | 0 |
+| Horse Racing & Pari-Mutuel | 9 | 9 | 100% | 0 | 9 | 0 |
 | Casino Gambling | 49 | 49 | 100% | 47 | 1 | 1 |
 | Poker & Skill-Based | 10 | 6 | 60% | 0 | 6 | 4 |
 | Prediction Markets | 11 | 11 | 100% | 0 | 11 | 0 |
-| Lottery | 13 | 13 | 100% | 5 | 8 | 0 |
+| Lottery | 14 | 14 | 100% | 6 | 8 | 0 |
 
 ## Model reference
 
@@ -318,7 +318,7 @@ section 8 for why the two measures are no longer plotted on one axis.
 
 ## 11. Horse Racing & Pari-Mutuel
 
-**Records:** 8
+**Records:** 9
 
 ### Games — linear model
 
@@ -331,7 +331,8 @@ section 8 for why the two measures are no longer plotted on one axis.
 | 5 | Horse Racing Trifecta / Superfecta | -25.0% | 2 | 1% | raw | published | ✓ |
 | 6 | Horse Racing Pick 5 | -15.0% | 0.5 | 1% | raw | published | ✓ |
 | 7 | Horse Racing Pick 4 / Pick 6 | -24.0% | 0.5 | 1% | raw | published | ✓ |
-| 8 | Horse Racing Trifecta (Japan, JRA) | -27.5% | 2 | 1% | raw | published | ✓ |
+| 8 | Horse Racing Win / Place (Japan, JRA) | -20.0% | 3 | 2% | raw | published | ✓ |
+| 9 | Horse Racing Trifecta (Japan, JRA) | -27.5% | 2 | 1% | raw | published | ✓ |
 
 ## 12. Casino Gambling
 
@@ -432,7 +433,7 @@ section 8 for why the two measures are no longer plotted on one axis.
 
 ## 15. Lottery
 
-**Records:** 13
+**Records:** 14
 
 ### Games — linear model
 
@@ -450,7 +451,8 @@ section 8 for why the two measures are no longer plotted on one axis.
 | 10 | EuroMillions | -50.0% | 0.1 | 0.1% | raw | math | ✓ |
 | 11 | Charity 50/50 Raffle | -50.0% | 0.05 | 0.5% | raw | math | ✓ |
 | 12 | Powerball / Mega Millions | -50.0% | 0.1 | 0.1% | raw | math | ✓ |
-| 13 | Multi-State Cash4Life | -45.0% | 0.1 | 0.1% | raw | math | ✓ |
+| 13 | Texas All or Nothing | -44.02% | 2 | 0.5% | raw | math | ✓ |
+| 14 | Multi-State Cash4Life | -45.0% | 0.1 | 0.1% | raw | math | ✓ |
 
 <p align="center">
   <a href="../docs/ROADMAP.md">Roadmap</a> ·

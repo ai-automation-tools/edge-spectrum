@@ -6,3 +6,7 @@ site/public/diagram/*.html text eol=lf
 *.png binary
 # Cronsole verifies the catalog by sha256 over exact bytes; a CRLF checkout would break every import.
 site/public/registry/** text eol=lf
+# The docs pages copy index.html's pre-paint script byte for byte so the CSP's one hash covers it;
+# check:bundle compares them, and a CRLF checkout of one side fails it.
+site/index.html text eol=lf
+site/public/docs/*.html text eol=lf

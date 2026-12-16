@@ -135,11 +135,19 @@ body {
 ::selection { background: rgba(56,189,248,0.3); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-/* Custom scrollbars inside logs and chat views */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--color-zinc-800); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-zinc-700); }
+/* Thin scrollbars on the page and inside logs and chat views. scrollbar-color inherits from html;
+   scrollbar-width does not, so it is set on every element, as the ::-webkit-scrollbar rules were. */
+* { scrollbar-width: thin; }
+html { scrollbar-color: var(--color-zinc-800) var(--bg); }
+
+/* Older Safari: no scrollbar-color, and a set scrollbar-width would switch these rules off */
+@supports not (scrollbar-color: auto) {
+  * { scrollbar-width: auto; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-zinc-800); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-zinc-700); }
+}
 
 /* ── Atmosphere: one glow behind the hero, nothing else lit at rest ── */
 .glow {

@@ -2,6 +2,24 @@
 
 ---
 
+## December 16, 2026 — AGENTS.md slimmed
+
+- **Repo** `AGENTS.md` 280 → 116 lines: the 65-line layout tree moved word for word to a new *Source layout* section in `docs/README.md` (the hub-tool skill now points there), the "CI stopped appearing on PRs" troubleshooting note moved to the testing section of `docs/README.md`, and the Gemini model-retirement step moved under the table in `docs/UPSTREAMS.md`. Cut: the stack list, the merge history, the rate-limit numbers (in `auth.ts`, `publicLimit.ts` and the docs site's `api.html`), the `@types/react-dom` note and the duplicated route recipe. Every boundary stays: deploy only by merge, demo mode by default, server-side key, the fail-closed advisor gate, noreply identity, and no pushes from pre-rewrite clones. No code changed.
+
+## December 14, 2026 — Standard scrollbar properties
+
+- **Site** *(After public release, Modern web platform)* The hub's scrollbars are now set with `scrollbar-width: thin` on every element and `scrollbar-color` (the same zinc thumb on the page background) on `html`, so Firefox gets the thin themed bars Chrome had. The `::-webkit-scrollbar` rules stay for Safari before 26.2, inside `@supports not (scrollbar-color: auto)`, which also resets the width so they still apply there. Chrome now draws its own thin bar: 10 px where the old rule gave 6 px, with a square thumb and no hover shade. `modern-web-guidance legacy-scan --guide customize-scrollbar-color-and-thickness` reports 0.
+- **Checks** `check:spectrum-browser` reads the computed scrollbar width and colour on the home page; it fails on the old rules.
+- **Repo** `.gitattributes` pins `site/index.html` and the docs pages to LF. A Windows checkout with `core.autocrlf` turned the docs pages CRLF, so their inline theme script no longer matched `index.html`'s and `check:bundle` failed locally; CI and Vercel were unaffected.
+
+## December 12, 2026 — Hub data-flow diagram re-pinned
+
+- **Docs** Weekly diagram check: the edge count in the diagram is now 249 (two records added on December 9) and the Spectrum page's cited range moved two lines. Rebuilt with --pin-head.
+
+## December 9, 2026 — Two new activities
+
+- **Data** Added **Horse Racing Win / Place (Japan, JRA)** (−20.0%, Horse Racing & Pari-Mutuel) and **Texas All or Nothing** (−44.02%, Lottery). Sources: JRA's `jra.go.jp/kouza/baken/index.html` (80.00% payout rate on win and place, in force since 2014-06-07) and Wizard of Odds' `/games/lottery/texas-lottery/` (the 12-of-24 prize table; the 55.98% return was recomputed from the combinatorics), both read 2026-12-09. Record count and cited count in the baseline move to 249 and 228.
+
 ## December 9, 2026 — Local server listens on loopback
 
 - **Server** The Node server (`site/server.ts`) now listens on `127.0.0.1` instead of every interface, so a dev or self-hosted instance is no longer open to the LAN. `tailscale serve` and a same-host reverse proxy still reach it; a new `HOST` variable (`site/.env.example`, `docs/self-hosting.md`) opens it again with `HOST=0.0.0.0`. Vercel is unaffected.
