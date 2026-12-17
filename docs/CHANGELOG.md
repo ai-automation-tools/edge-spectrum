@@ -2,6 +2,10 @@
 
 ---
 
+## December 16, 2026 — Three new activities
+
+- **Data** Added **Pai Gow Poker Pai Gow'd** (−6.44%, Casino Gambling), **Horse Racing Exacta / Trio (Japan, JRA)** (−25.0%, Horse Racing & Pari-Mutuel) and **Horse Racing Win / Place / Show (NYRA)** (−16.0%, Horse Racing & Pari-Mutuel). Sources: Wizard of Odds' `/games/pai-gow-poker/appendix/3/` (the six-line pay table; the 6.44% house edge matches the page's total return of −0.064384), JRA's `jra.go.jp/kouza/baken/index.html` (75.00% payout rate on exacta and trio, in force since 2014-06-07) and NYRA's `nyra.com/saratoga/racing/nyra-wagering-info/` (16% win, place and show takeout). The record count is 252.
+
 ## December 16, 2026 — AGENTS.md slimmed
 
 - **Repo** `AGENTS.md` 280 → 116 lines: the 65-line layout tree moved word for word to a new *Source layout* section in `docs/README.md` (the hub-tool skill now points there), the "CI stopped appearing on PRs" troubleshooting note moved to the testing section of `docs/README.md`, and the Gemini model-retirement step moved under the table in `docs/UPSTREAMS.md`. Cut: the stack list, the merge history, the rate-limit numbers (in `auth.ts`, `publicLimit.ts` and the docs site's `api.html`), the `@types/react-dom` note and the duplicated route recipe. Every boundary stays: deploy only by merge, demo mode by default, server-side key, the fail-closed advisor gate, noreply identity, and no pushes from pre-rewrite clones. No code changed.
