@@ -2,6 +2,10 @@
 
 ---
 
+## December 21, 2026 — `toSorted()` on the Spectrum page
+
+- **Spectrum** *(After public release, Modern web platform)* The turnover median and the leaders list sort with `Array.prototype.toSorted()` instead of copying the array and sorting the copy. No figure or order changes: the stat tiles and lists match the old page in all 56 metric, horizon and layer views. `modern-web-guidance legacy-scan site/public/spectrum --guide js` reports 0.
+
 ## December 16, 2026 — Three new activities
 
 - **Data** Added **Pai Gow Poker Pai Gow'd** (−6.44%, Casino Gambling), **Horse Racing Exacta / Trio (Japan, JRA)** (−25.0%, Horse Racing & Pari-Mutuel) and **Horse Racing Win / Place / Show (NYRA)** (−16.0%, Horse Racing & Pari-Mutuel). Sources: Wizard of Odds' `/games/pai-gow-poker/appendix/3/` (the six-line pay table; the 6.44% house edge matches the page's total return of −0.064384), JRA's `jra.go.jp/kouza/baken/index.html` (75.00% payout rate on exacta and trio, in force since 2014-06-07) and NYRA's `nyra.com/saratoga/racing/nyra-wagering-info/` (16% win, place and show takeout). The record count is 252.
