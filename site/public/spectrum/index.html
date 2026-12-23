@@ -1049,7 +1049,7 @@ function updateStats(data) {
         document.getElementById('mS').textContent = ruined + ' of ' + data.length;
         document.getElementById('mSS').textContent = ruined ? 'bankroll expected gone before ' + HZ_LBL[S.h].toLowerCase() + ' ends' : 'nothing reaches the floor at this horizon';
     } else {
-        const sorted = [...vals].sort((a, b) => a - b);
+        const sorted = vals.toSorted((a, b) => a - b);
         document.getElementById('mS').textContent = sorted.length ? formatValue(sorted[Math.floor(sorted.length/2)]) : '—';
         document.getElementById('mSS').textContent = 'median of the wagering activities shown';
     }
@@ -1344,7 +1344,7 @@ function renderItem(item, pinned) {
 function renderOverview(data) {
     inspEl.classList.remove('pinned');
     const li = d => `<button type="button" class="li" data-pin="${esc(d.n)}"><span class="dot" style="background:${catColor(d.cat)}"></span><span class="nm">${esc(d.n)}</span><span class="v" style="color:${signColor(val(d))}">${formatValue(val(d))}</span></button>`;
-    const sorted = [...data].sort((a, b) => val(b) - val(a));
+    const sorted = data.toSorted((a, b) => val(b) - val(a));
     const few = sorted.length <= 10;
     const lead = few ? sorted : sorted.slice(0, 5), lag = few ? [] : sorted.slice(-5).reverse();
     inspEl.innerHTML = `
