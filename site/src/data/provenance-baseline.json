@@ -1,5 +1,5 @@
 {
-  "totalRecords": 252,
+  "totalRecords": 254,
   "categories": {
     "Stock Market": {
       "records": 32,
@@ -22,8 +22,8 @@
       "cited": 8
     },
     "Collectibles": {
-      "records": 10,
-      "cited": 6
+      "records": 11,
+      "cited": 7
     },
     "Precious Metals": {
       "records": 12,
@@ -34,8 +34,8 @@
       "cited": 8
     },
     "Trading & Derivatives": {
-      "records": 10,
-      "cited": 8
+      "records": 11,
+      "cited": 9
     },
     "Sports Betting": {
       "records": 22,
