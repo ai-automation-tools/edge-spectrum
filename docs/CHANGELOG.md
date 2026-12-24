@@ -2,6 +2,10 @@
 
 ---
 
+## December 23, 2026 — Two new activities
+
+- **Data** Added **LEGO Sets (Secondary Market)** (11.0% a year, Collectibles) and **Buffer ETF, Laddered (BUFR)** (10.01% a year, Trading & Derivatives). Sources: Dobrynskaya & Kishilova, *LEGO – the Toy of Smart Investors* (HSE working paper WP BRP 80/FE/2020; 1987–2015, before selling costs) and First Trust's BUFR fund summary (NAV total return from 2020-08-10 to 2026-11-30), both read 2026-12-23. The record count is 254.
+
 ## December 21, 2026 — `toSorted()` on the Spectrum page
 
 - **Spectrum** *(After public release, Modern web platform)* The turnover median and the leaders list sort with `Array.prototype.toSorted()` instead of copying the array and sorting the copy. No figure or order changes: the stat tiles and lists match the old page in all 56 metric, horizon and layer views. `modern-web-guidance legacy-scan site/public/spectrum --guide js` reports 0.
