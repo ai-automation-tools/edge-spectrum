@@ -2,6 +2,10 @@
 
 ---
 
+## December 28, 2026 — Hub data-flow diagram refreshed
+
+- **Docs** The diagram and its README now say 254 edge records, the Spectrum page's cited line range follows the five new rows, and the evidence is re-pinned to current `main`.
+
 ## December 23, 2026 — Two new activities
 
 - **Data** Added **LEGO Sets (Secondary Market)** (11.0% a year, Collectibles) and **Buffer ETF, Laddered (BUFR)** (10.01% a year, Trading & Derivatives). Sources: Dobrynskaya & Kishilova, *LEGO – the Toy of Smart Investors* (HSE working paper WP BRP 80/FE/2020; 1987–2015, before selling costs) and First Trust's BUFR fund summary (NAV total return from 2020-08-10 to 2026-11-30), both read 2026-12-23. The record count is 254.
