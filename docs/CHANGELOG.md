@@ -2,6 +2,12 @@
 
 ---
 
+## December 28, 2026 — Download a run's strategy
+
+- **Backtester** *(Phase 3, Action 3.2)* The game log has a **Strategy** button beside **CSV**. It downloads the strategy behind the run on screen as JSON, with the fields the engine reads under their API names, so the file is a ready-made body for `POST /api/backtest`. If the form has changed since the run, the file still matches the numbers shown.
+- **Checks** `check:strategy-url` reads the file back through the endpoint's schema and reruns it to the same summary; `check:spectrum-browser` downloads it after the form has moved on.
+- **Docs site** The API reference's `POST /api/backtest` section says where to get a body.
+
 ## December 28, 2026 — Hub data-flow diagram refreshed
 
 - **Docs** The diagram and its README now say 254 edge records, the Spectrum page's cited line range follows the five new rows, and the evidence is re-pinned to current `main`.

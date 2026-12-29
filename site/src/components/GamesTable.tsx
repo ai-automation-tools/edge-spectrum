@@ -12,6 +12,8 @@ interface GamesTableProps {
   previewLimit: number;
   /** Downloads every wager of the run as CSV, not just the preview. */
   onDownloadCsv?: () => void;
+  /** Downloads the strategy that produced the run, as a body `/api/backtest` accepts. */
+  onDownloadStrategy?: () => void;
 }
 
 /** Rows per page: 250 at once made the page 17,000px tall (audit UX-06). */
@@ -26,7 +28,7 @@ const compare: Record<SortKey, (a: SimulatedBetGame, b: SimulatedBetGame) => num
   status: (a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status],
 };
 
-export default function GamesTable({ games, totalGames, previewLimit, onDownloadCsv }: GamesTableProps) {
+export default function GamesTable({ games, totalGames, previewLimit, onDownloadCsv, onDownloadStrategy }: GamesTableProps) {
   const [filter, setFilter] = useState<'all' | 'win' | 'loss' | 'push'>('all');
   // Newest first by default; the ledger arrives oldest first.
   const [sort, setSort] = useState<{ key: SortKey; dir: 'ascending' | 'descending' }>({ key: 'date', dir: 'descending' });
@@ -66,7 +68,7 @@ export default function GamesTable({ games, totalGames, previewLimit, onDownload
           <p className="text-[10px] text-zinc-400 mt-0.5">Deep-dive review of individual simulated wagers and scoring lines</p>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-center">
+        <div className="flex items-center flex-wrap gap-2 self-start sm:self-center">
         {onDownloadCsv && (
           <button
             type="button"
@@ -75,6 +77,16 @@ export default function GamesTable({ games, totalGames, previewLimit, onDownload
             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-lg border border-zinc-800/70 text-zinc-300 hover:text-zinc-100 hover:border-zinc-700"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" /> CSV
+          </button>
+        )}
+        {onDownloadStrategy && (
+          <button
+            type="button"
+            onClick={onDownloadStrategy}
+            title="Download the strategy behind this run as JSON"
+            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-lg border border-zinc-800/70 text-zinc-300 hover:text-zinc-100 hover:border-zinc-700"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" /> Strategy
           </button>
         )}
         {/* Filters */}

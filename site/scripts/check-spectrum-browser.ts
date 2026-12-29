@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { runBacktest } from '../src/dataGenerator';
-import { DEFAULT_STRATEGY } from '../src/strategyUrl';
+import { DEFAULT_STRATEGY, strategyJson } from '../src/strategyUrl';
 import { EDGES } from '../src/data/edges';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -264,6 +264,19 @@ try {
   const csvRows = readFileSync((await download.path())!, 'utf8').trimEnd().split('\n').length - 1;
   const wagers = (JSON.parse(run) as { summary: { totalBets: number } }).summary.totalBets;
   check(csvRows === wagers, `the CSV has ${csvRows} rows for ${wagers} wagers`);
+  // Action 3.2: the strategy download is the run on screen, even once the form has moved on.
+  await a11y.getByRole('button', { name: /Advanced Screening/ }).click();
+  await a11y.route('**/api/backtest', () => {}); // the next run never answers
+  await a11y.fill('#sb-oddsMin', '-200');
+  await a11y.waitForTimeout(800);
+  const [strategyFile] = await Promise.all([a11y.waitForEvent('download'), a11y.getByRole('button', { name: 'Strategy', exact: true }).click()]);
+  const saved = readFileSync((await strategyFile.path())!, 'utf8');
+  check(strategyFile.suggestedFilename().endsWith('-strategy.json'), `the strategy downloads as ${strategyFile.suggestedFilename()}`);
+  check(saved === strategyJson(DEFAULT_STRATEGY), `strategy.json is not the strategy that ran: ${saved}`);
+  await a11y.unroute('**/api/backtest');
+  await a11y.route('**/api/backtest', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: run }));
+  await a11y.fill('#sb-oddsMin', '');
+  await a11y.waitForTimeout(800);
   // PROD-13: the luck panel draws the fan and says in words what it shows, with the season split.
   await a11y.getByText('How much was luck').waitFor({ timeout: 15_000 });
   check(/nine times in ten/.test(await a11y.getByText(/reshuffles of these/).innerText()), 'the fan chart has no text summary');
@@ -381,4 +394,4 @@ if (failures.length > 0) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log('Browser check passed. Spectrum: loads clean with self-hosted fonts and no off-site request, pins, survives reload, re-themes, places "You" and keeps its form through hover and Play, shows a "You" name as text, compares, embeds, keeps focus through pin and unpin, puts the chart first on a phone, and leaves touch scrolling alone. Backtester: a failed run clears the old result, an inverted range is never sent, totals hide the streak filter, the CSV holds every wager, the luck panel draws the fan and the season split. Kelly: half Kelly at -110, 55% stakes $27.50. Accessibility: the run is announced, the game log pages and sorts, toggles and tabs expose their state, charts have text, the palette holds focus, calculator errors say why, the help-line line sits by each tool, and scrollbars are thin and themed through the standard properties.');
+console.log('Browser check passed. Spectrum: loads clean with self-hosted fonts and no off-site request, pins, survives reload, re-themes, places "You" and keeps its form through hover and Play, shows a "You" name as text, compares, embeds, keeps focus through pin and unpin, puts the chart first on a phone, and leaves touch scrolling alone. Backtester: a failed run clears the old result, an inverted range is never sent, totals hide the streak filter, the CSV holds every wager, the strategy file is the run on screen, the luck panel draws the fan and the season split. Kelly: half Kelly at -110, 55% stakes $27.50. Accessibility: the run is announced, the game log pages and sorts, toggles and tabs expose their state, charts have text, the palette holds focus, calculator errors say why, the help-line line sits by each tool, and scrollbars are thin and themed through the standard properties.');
