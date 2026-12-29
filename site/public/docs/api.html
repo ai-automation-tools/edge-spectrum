@@ -228,6 +228,8 @@ lists in <code>src/strategyBounds.ts</code>):</p>
 </tr>
 </tbody></table></div>
 <p>A min above its max is rejected (<code>rangeIssues</code>).</p>
+<p>The <a href="../backtester">backtester</a>'s game log has a <strong>Strategy</strong> button that downloads the strategy
+behind the run on screen as JSON. The file is a valid body for this endpoint, unchanged.</p>
 <p><strong>200:</strong> <code>BacktestResponse</code> (<code>src/types.ts</code>): <code>summary</code> (bets, win rate, ROI, drawdown, Kelly,
 breakeven, Wilson interval, p-value, and <code>bustedAtBet</code> / <code>bustedOn</code> when the bankroll ran out),
 <code>profitHistory</code> (thinned to at most 1,500 points), <code>gamesPreview</code> (the last <code>previewLimit</code> wagers)

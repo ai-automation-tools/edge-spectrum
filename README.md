@@ -82,6 +82,7 @@ Served inside the SPA React shell at `/backtester`.
 - **Interactive Reports:** Analyze cumulative profit curves, win rates, ROI, Kelly diagnostics, and drawdowns.
 - **Statistical Significance:** Every run reports the breakeven win rate its own prices demand, a 95% Wilson interval on the hit rate, and an exact one-tailed binomial p-value — with a small-sample warning under 250 wagers — so a lucky streak is labelled as noise rather than an edge.
 - **Shareable Links:** The active strategy lives in the URL (`/backtester?sport=NBA&betType=spread&side=home&…`), so any run can be bookmarked or sent with **Copy link**; a stale or hand-edited link falls back to defaults field by field instead of erroring.
+- **Downloads:** The game log saves every wager of the run (**CSV**) and the strategy behind it (**Strategy**, a JSON body `POST /api/backtest` accepts).
 - **Live Scoreboard integration:** Pulls real-time ESPN scoreboard updates.
 - **Gemini AI Strategy Advisor (your full instance):** Iterates on backtest results to suggest portfolio optimizations, staking alterations, or parameter tuning.
 

@@ -8,7 +8,7 @@ import GamesTable from './components/GamesTable';
 import AiAdvisor from './components/AiAdvisor';
 import EspnFeed from './components/EspnFeed';
 import { Strategy, BacktestResponse, StrategyTemplate } from './types';
-import { strategyFromQuery, strategyToQuery } from './strategyUrl';
+import { strategyFromQuery, strategyJson, strategyToQuery } from './strategyUrl';
 import { rangeIssues } from './strategyBounds';
 import { runBacktest as runEngine } from './dataGenerator';
 import { ledgerCsv } from './ledgerCsv';
@@ -26,6 +26,15 @@ const RERUN_DEBOUNCE_MS = 300;
 function runSummary({ summary: s }: BacktestResponse): string {
   const net = `${s.netProfit < 0 ? 'a loss of' : 'a profit of'} $${Math.abs(s.netProfit).toLocaleString()}`;
   return `Backtest done: ${s.totalBets.toLocaleString()} bets, ${s.winRate.toFixed(1)}% won, ${net}, ROI ${s.roi.toFixed(2)}%.`;
+}
+
+/** Save `text` as a file named after the run. */
+function saveRunFile(text: string, type: string, s: Strategy, suffix: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = `edge-spectrum-backtest-${s.sport}-${s.betType}-${s.sideSelection}-${s.startYear}-${s.endYear}${suffix}`.toLowerCase();
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 0);
 }
 
 export default function App() {
@@ -100,13 +109,13 @@ export default function App() {
       setError(`The CSV would have ${games.length} wagers but the run had ${result.summary.totalBets}; nothing was downloaded.`);
       return;
     }
-    const s = resultStrategy;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ledgerCsv(games)], { type: 'text/csv;charset=utf-8' }));
-    a.download = `edge-spectrum-backtest-${s.sport}-${s.betType}-${s.sideSelection}-${s.startYear}-${s.endYear}.csv`.toLowerCase();
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+    saveRunFile(ledgerCsv(games), 'text/csv;charset=utf-8', resultStrategy, '.csv');
   }, [result, resultStrategy]);
+
+  // The strategy behind the run on screen, not whatever the form holds now (roadmap 3.2).
+  const downloadStrategy = useCallback(() => {
+    if (resultStrategy) saveRunFile(strategyJson(resultStrategy), 'application/json', resultStrategy, '-strategy.json');
+  }, [resultStrategy]);
 
   // Abort whatever is still running when the backtester unmounts.
   useEffect(() => () => inFlight.current?.abort(), []);
@@ -241,6 +250,7 @@ export default function App() {
                     totalGames={result.totalGames}
                     previewLimit={result.previewLimit}
                     onDownloadCsv={downloadCsv}
+                    onDownloadStrategy={downloadStrategy}
                   />
                 )}
               </div>

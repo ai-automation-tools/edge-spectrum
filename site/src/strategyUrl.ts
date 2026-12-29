@@ -47,6 +47,12 @@ export function strategyToQuery(s: Strategy): string {
   return q.toString();
 }
 
+/** The strategy as a file: the same fields as the link, by their API names, so it posts to `/api/backtest` as is. */
+export function strategyJson(s: Strategy): string {
+  // An unset filter is `undefined`, which JSON.stringify leaves out.
+  return JSON.stringify(Object.fromEntries(Object.keys(KEYS).map((f) => [f, s[f as keyof typeof KEYS]])), null, 2) + '\n';
+}
+
 function pick<T extends string>(raw: string | null, allowed: readonly T[]): T | undefined {
   return allowed.find((a) => a.toLowerCase() === raw?.toLowerCase());
 }
