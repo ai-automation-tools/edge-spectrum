@@ -2,6 +2,11 @@
 
 ## Open
 
+### Should Edge Spectrum be counted by the org's Cloudflare Web Analytics, or opt out?
+- Asked: 2026-12-30 by edge-spectrum-upstream
+- Context: The org's `consent.js` now loads a Cloudflare beacon after Accept, and this site's Content-Security-Policy blocks it, so visitors are not counted there and the browser logs a violation. Options: (a) allow `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src` in `site/vercel.json`, and name Cloudflare where analytics is described; (b) add `data-analytics="none"` to the `consent.js` tags and rely on Vercel Web Analytics. Check the two origins against Cloudflare's CSP docs when applying (a). Recommendation: (a), since the script is meant to count all the org's sites.
+- Answer:
+
 ## Answered
 
 ### Is the "DFS Top 5%" row a cash-game player or a GPP (tournament) player?
