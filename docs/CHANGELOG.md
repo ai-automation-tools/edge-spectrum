@@ -2,6 +2,11 @@
 
 ---
 
+## December 30, 2026 — Upstream check
+
+- **Worklist** Every row in `docs/UPSTREAMS.md` re-checked (Tiingo's two pages could not be read, so that row keeps its date). Corrected: React Router's latest major is 8, TypeScript is on 7.1, and the org consent script now loads a Cloudflare beacon that this site's CSP blocks.
+- **Roadmap** Queued: the Cloudflare analytics choice (owner), React Router 8 and Fontsource 6. No code changed.
+
 ## December 28, 2026 — Download a run's strategy
 
 - **Backtester** *(Phase 3, Action 3.2)* The game log has a **Strategy** button beside **CSV**. It downloads the strategy behind the run on screen as JSON, with the fields the engine reads under their API names, so the file is a ready-made body for `POST /api/backtest`. If the form has changed since the run, the file still matches the numbers shown.
