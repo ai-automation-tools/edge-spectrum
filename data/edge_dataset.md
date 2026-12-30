@@ -5,7 +5,7 @@
 > `site/src/data/edges.ts`, the single source of truth for this dataset. Edit that file and regenerate;
 > CI runs `npm run gen:edges -- --check` and fails the build on drift.
 
-**Records:** 254 · **Categories:** 15 · **Layers:** 226 raw · 9 fee · 19 tax
+**Records:** 256 · **Categories:** 15 · **Layers:** 228 raw · 9 fee · 19 tax
 
 **Licence:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`). Credit "Edge Spectrum" and keep each
 record's `source`: the figures are facts compiled from the publishers named there. The code is Apache-2.0.
@@ -44,9 +44,9 @@ category cites under 50% of its rows (bold below). No category is under it.
 | Collectibles | 11 | 7 | 64% | 0 | 7 | 4 |
 | Precious Metals | 12 | 12 | 100% | 0 | 12 | 0 |
 | Insurance & Annuities | 11 | 8 | 73% | 0 | 8 | 3 |
-| Trading & Derivatives | 11 | 9 | 82% | 0 | 7 | 4 |
+| Trading & Derivatives | 12 | 10 | 83% | 0 | 8 | 4 |
 | Sports Betting | 22 | 20 | 91% | 12 | 8 | 2 |
-| Horse Racing & Pari-Mutuel | 11 | 11 | 100% | 0 | 11 | 0 |
+| Horse Racing & Pari-Mutuel | 12 | 12 | 100% | 0 | 12 | 0 |
 | Casino Gambling | 50 | 50 | 100% | 48 | 1 | 1 |
 | Poker & Skill-Based | 10 | 6 | 60% | 0 | 6 | 4 |
 | Prediction Markets | 11 | 11 | 100% | 0 | 11 | 0 |
@@ -264,7 +264,7 @@ section 8 for why the two measures are no longer plotted on one axis.
 
 ## 9. Trading & Derivatives
 
-**Records:** 11
+**Records:** 12
 
 ### Held assets — compound model
 
@@ -274,12 +274,13 @@ section 8 for why the two measures are no longer plotted on one axis.
 | 2 | Systematic Put Writing (PUTW) | 7.1% | raw | published | ✓ |
 | 3 | Managed Futures / Trend Following (DBMF) | 9.79% | raw | published | ✓ |
 | 4 | Buffer ETF, Laddered (BUFR) | 10.01% | raw | published | ✓ |
-| 5 | 3x Leveraged Nasdaq Held (TQQQ) | 41.02% | raw | published | ✓ |
-| 6 | Retail Day Trading (Avg) | -15.0% | raw | estimate | ✓ |
-| 7 | Retail Options Buying (Avg) | -20.0% | raw | estimate |  |
-| 8 | Retail Forex / CFD Trading (Avg) | -25.0% | raw | estimate | ✓ |
-| 9 | 0DTE Options Buying (Retail) | -40.0% | raw | estimate |  |
-| 10 | Inverse / Short ETF Held (SQQQ) | -52.21% | raw | published | ✓ |
+| 5 | Merger Arbitrage ETF (MNA) | 2.74% | raw | published | ✓ |
+| 6 | 3x Leveraged Nasdaq Held (TQQQ) | 41.02% | raw | published | ✓ |
+| 7 | Retail Day Trading (Avg) | -15.0% | raw | estimate | ✓ |
+| 8 | Retail Options Buying (Avg) | -20.0% | raw | estimate |  |
+| 9 | Retail Forex / CFD Trading (Avg) | -25.0% | raw | estimate | ✓ |
+| 10 | 0DTE Options Buying (Retail) | -40.0% | raw | estimate |  |
+| 11 | Inverse / Short ETF Held (SQQQ) | -52.21% | raw | published | ✓ |
 
 ### Games — linear model
 
@@ -320,7 +321,7 @@ section 8 for why the two measures are no longer plotted on one axis.
 
 ## 11. Horse Racing & Pari-Mutuel
 
-**Records:** 11
+**Records:** 12
 
 ### Games — linear model
 
@@ -337,6 +338,7 @@ section 8 for why the two measures are no longer plotted on one axis.
 | 9 | Horse Racing Trifecta (Japan, JRA) | -27.5% | 2 | 1% | raw | published | ✓ |
 | 10 | Horse Racing Exacta / Trio (Japan, JRA) | -25.0% | 2 | 1% | raw | published | ✓ |
 | 11 | Horse Racing Win / Place / Show (NYRA) | -16.0% | 3 | 2% | raw | published | ✓ |
+| 12 | Horse Racing Win / Place / Quinella (Hong Kong, HKJC) | -17.5% | 3 | 2% | raw | published | ✓ |
 
 ## 12. Casino Gambling
 

@@ -2,6 +2,10 @@
 
 ---
 
+## December 30, 2026 — Two new activities
+
+- **Data** Added **Merger Arbitrage ETF (MNA)** (2.74% a year, Trading & Derivatives) and **Horse Racing Win / Place / Quinella (Hong Kong, HKJC)** (−17.5%, Horse Racing & Pari-Mutuel). Sources: New York Life Investment Management's MNA fact sheet (NAV total return from 2009-11-17 to 2026-09-30) and the Hong Kong Jockey Club's local pools page (82.5% paid out), both read 2026-12-30. The record count is 256.
+
 ## December 30, 2026 — Upstream check
 
 - **Worklist** Every row in `docs/UPSTREAMS.md` re-checked (Tiingo's two pages could not be read, so that row keeps its date). Corrected: React Router's latest major is 8, TypeScript is on 7.1, and the org consent script now loads a Cloudflare beacon that this site's CSP blocks.
