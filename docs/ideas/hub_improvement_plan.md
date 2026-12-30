@@ -201,7 +201,7 @@ mismatch, and an abort on the socket alone does not close it. A superseded run a
 and an abort never surfaces to the user as "Error executing backtest". The manual **Execute
 Backtest** button calls `runBacktest` directly and is deliberately not debounced.
 
-### 2e. Silent truncation of the bet ledger ✅ — fixed 2026-09-21 (label half; CSV is Action 3.2)
+### 2e. Silent truncation of the bet ledger ✅ — fixed 2026-09-21 (CSV and strategy downloads: Action 3.2, done 2026-12-28)
 
 `dataGenerator.ts` returned `simulatedGames.slice(-250)` under the field name `games`, so nothing
 in the response distinguished a run that placed 250 wagers from one that placed 7,072. The table's
@@ -227,9 +227,10 @@ three and branches: over the cap it names both numbers and says the summary and 
 the whole run; under it, it states plainly that nothing was held back. No compatibility shim was
 needed — `result.games` had exactly one reader, and `tsc --noEmit` finds any other.
 
-**Still open:** the *full unsliced* ledger. That is deliberately not an API field — a 7,072-wager
-payload is ~1.0 MB of JSON per keystroke-debounced rerun — it is Action 3.2's `ledger.csv`, reached
-through the export bundle.
+**Since closed (Action 3.2):** the *full unsliced* ledger. That is deliberately not an API field — a
+7,072-wager payload is ~1.0 MB of JSON per keystroke-debounced rerun — so the game log's **CSV** button
+(2026-11-12) replays the seeded run in the browser, and **Strategy** (2026-12-28) downloads the strategy
+behind it as JSON.
 
 ### 2f. Two strategy controls the engine never read ✅ — fixed 2026-09-14
 
@@ -599,7 +600,7 @@ variables for production. Optionally set `ADVISOR_SECRET` to a long random strin
 | Phase | Work |
 |---|---|
 | **Now** | ✅ Auth gate on the advisor · ✅ section 1 generator bias + regression guard · ✅ "Live Data Engine" → "Simulated Data" · ✅ Zod-validate `/api/backtest` · ✅ ESPN cache headers · ✅ `check:market` wired into CI · ✅ debounce + abort the backtester (2d) · ✅ section 8 Spectrum metric split + `check:spectrum` in CI · ✅ section 9 canonical dataset + `gen:edges --check` in CI · ✅ dataset provenance fields + citation ratchet + `check:edges` in CI (section 9, Action 2.3) · ✅ headline figures cited + "verify" badge on stale rows (section 9, Action 2.10) · ✅ purge the dead strategy controls (2f, Action 2.4) · ✅ explicit ledger response contract (2e, Action 3.1) · ✅ significance panel + `check:stats` in CI (section 4.1, Action 3.3) · ✅ URL-serialised strategy + `check:strategy-url` in CI (section 3, Action 3.4) · ✅ responsible-gambling footer + age note (section 7, Action 3.5) · rate-limit the advisor (2a) |
-| **Next** | Export bundle + full `ledger.csv` (Action 3.2 — now the only home for the unsliced ledger) · client-side sim in a Web Worker (removes the API round-trip entirely) · lazy routes · share cards · Vitest |
+| **Next** | ✅ full ledger CSV + strategy JSON (2e, Action 3.2) · client-side sim in a Web Worker (removes the API round-trip entirely) · lazy routes · share cards · Vitest |
 | **Then** | Monte Carlo fan chart + staking grid · odds / vig / parlay calculators |
 | **After** | CLV tracker (needs a DB) · real historical odds for one sport · Edge Audit · quiz |
 

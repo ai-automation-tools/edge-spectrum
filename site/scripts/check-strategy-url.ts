@@ -4,7 +4,7 @@
  * rejects. Run: npm run check:strategy-url
  */
 import assert from 'node:assert/strict';
-import { DEFAULT_STRATEGY, strategyFromQuery, strategyToQuery } from '../src/strategyUrl';
+import { DEFAULT_STRATEGY, strategyFromQuery, strategyJson, strategyToQuery } from '../src/strategyUrl';
 import { validateStrategy } from '../src/server/strategySchema';
 import { rangeIssues } from '../src/strategyBounds';
 import type { Strategy } from '../src/types';
@@ -32,6 +32,16 @@ const bare = strategyFromQuery(strategyToQuery(DEFAULT_STRATEGY));
 assert.equal(bare.oddsMin, undefined);
 assert.ok(!strategyToQuery(DEFAULT_STRATEGY).includes('odds'));
 assert.equal(strategyToQuery(strategyFromQuery('')), strategyToQuery(DEFAULT_STRATEGY));
+
+// ── The strategy.json download (Action 3.2) ── the schema reads back the strategy it was written
+// from, with nothing stripped, and an unset filter is absent rather than null.
+for (const s of [full, DEFAULT_STRATEGY]) {
+  const file: unknown = JSON.parse(strategyJson(s));
+  assert.deepEqual(file, JSON.parse(JSON.stringify(s)), 'strategy.json fields');
+  const v = validateStrategy(file);
+  assert.ok(v.ok, `strategy.json: schema rejected it — ${v.errors.join('; ')}`);
+  assert.deepEqual(runBacktest(v.strategy).summary, runBacktest(s).summary, 'strategy.json reruns the same backtest');
+}
 
 // ── Hostile / stale links degrade field by field ──
 const s1 = strategyFromQuery('sport=nba&betType=totals&side=favorites&from=1990&to=3000&unit=-5&bankroll=abc');
@@ -96,4 +106,4 @@ for (const p of PRESETS) {
   assert.notEqual(s, p.strategy, `${p.name}: the form must get a copy`);
 }
 
-console.log(`check:strategy-url — round trip, degradation, 5,000 fuzzed links and ${PRESETS.length} presets OK`);
+console.log(`check:strategy-url — round trip, strategy.json, degradation, 5,000 fuzzed links and ${PRESETS.length} presets OK`);

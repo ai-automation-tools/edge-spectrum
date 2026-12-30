@@ -134,7 +134,7 @@ export interface BacktestResponse {
    * what it is: the engine truncates this for payload size while `summary` is
    * computed over all `totalGames` wagers and `profitHistory` spans them all,
    * thinned to `PROFIT_HISTORY_LIMIT` points on a long run. The full,
-   * unsliced ledger is the export bundle's job (roadmap Action 3.2).
+   * unsliced ledger is the game log's CSV download, replayed in the browser.
    */
   gamesPreview: SimulatedBetGame[];
   /** Cap applied to `gamesPreview` — `LEDGER_PREVIEW_LIMIT` in `dataGenerator.ts`. */
